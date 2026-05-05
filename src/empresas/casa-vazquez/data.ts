@@ -2,23 +2,22 @@ import type { Empresa } from "../tipos";
 
 export const casaVazquez: Empresa = {
   id: "casa-vazquez",
-  nombre: "Casa Vázquez",
-  giro: "Grupo industrial de construcción",
-  descripcionCorta:
-    "Tres divisiones especializadas. Una sola palabra empeñada: cumplimos.",
+  nombre: "Grupo Casa Vázquez",
+  giro: "Grupo comercial de construcción",
+  descripcionCorta: "Soluciones integrales para construir y crecer.",
   descripcionLarga:
-    "Casa Vázquez es un grupo industrial con tres divisiones especializadas que cubren toda la cadena de la construcción: pinturas y acabados, renta de maquinaria, ferretería y materiales. Trabajamos con constructoras, gobierno, contratistas y particulares en toda la región.",
+    "Somos un grupo comercial con presencia en materiales de construcción, recubrimientos y ejecución de obra en la región de Martínez de la Torre y áreas circundantes. Tres marcas, una sola visión: impulsar tu proyecto desde los cimientos hasta el acabado final.",
   telefono: "232 148 0361",
   telefonoFormatoLink: "+522321480361",
   whatsapp: "5212321480361",
   email: "contacto@mycasavazquez.com",
-  logo: "/logos/casa-vazquez.svg",
+  logo: "https://mycasavazquez.com/wp-content/uploads/2026/04/cropped-WhatsApp-Image-2026-04-17-at-2.31.13-PM.jpeg",
   identidad: {
-    fondoPrincipal: "#0A0E13",
-    fondoSecundario: "#1F2937",
-    textoSobreFondo: "#F4F1EB",
-    acento: "#E5572B",
-    acentoOscuro: "#B84118",
+    fondoPrincipal: "#F0F0EE",
+    fondoSecundario: "#FFFFFF",
+    textoSobreFondo: "#1A1A1A",
+    acento: "#1B7A3D",
+    acentoOscuro: "#145A2C",
   },
   servicios: [
     "Pinturas e impermeabilizantes",

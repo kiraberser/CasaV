@@ -35,49 +35,50 @@ export function Proceso() {
   return (
     <section
       id="proceso"
-      className="relative py-24 lg:py-40 bg-cv-steel text-cv-paper overflow-hidden"
+      className="relative py-24 lg:py-40 bg-gcv-charcoal text-white overflow-hidden"
     >
-      <div className="absolute inset-0 bg-blueprint opacity-30" aria-hidden />
+      {/* Blueprint grid */}
+      <div className="absolute inset-0 bg-blueprint opacity-20" aria-hidden />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center gap-3 mb-12">
-          <span className="h-px w-12 bg-cv-ember" aria-hidden />
-          <span className="font-display text-[10px] tracking-[0.3em] uppercase text-cv-ember">
+          <span className="h-px w-12 bg-gcv-green" aria-hidden />
+          <span className="font-display text-[10px] tracking-[0.3em] uppercase text-gcv-green">
             Capítulo 04 · Cómo trabajamos
           </span>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 mb-20">
-          <h2 className="lg:col-span-7 font-serif font-light text-5xl lg:text-7xl leading-[1.05] tracking-tightest">
+          <h2 className="lg:col-span-7 font-serif font-light text-5xl lg:text-7xl leading-[1.05] tracking-tightest text-white">
             Cinco pasos.
             <br />
-            <span className="italic text-cv-ember">Cero sorpresas.</span>
+            <span className="italic text-gcv-green">Cero sorpresas.</span>
           </h2>
-          <p className="lg:col-span-5 lg:col-start-8 text-lg text-cv-paper/70 leading-relaxed self-end">
+          <p className="lg:col-span-5 lg:col-start-8 text-lg text-white/70 leading-relaxed self-end">
             Lo bueno de tener un proceso claro es que tú también puedes anticipar
             cada movimiento. Sabes qué pasa, cuándo pasa y qué se espera de ti.
           </p>
         </div>
 
-        <ol className="grid md:grid-cols-2 lg:grid-cols-5 gap-px bg-cv-paper/10 rounded-3xl overflow-hidden">
+        <ol className="grid md:grid-cols-2 lg:grid-cols-5 gap-px bg-white/10 rounded-3xl overflow-hidden">
           {pasos.map((paso, i) => (
             <li
               key={paso.numero}
-              className="bg-cv-steel p-8 lg:p-10 hover:bg-cv-concrete transition-colors group relative"
+              className="bg-gcv-charcoal p-8 lg:p-10 hover:bg-gcv-green/10 transition-colors group relative"
             >
-              <div className="font-display text-5xl lg:text-6xl text-cv-ember mb-6 leading-none">
+              <div className="font-display text-5xl lg:text-6xl text-gcv-green mb-6 leading-none">
                 {paso.numero}
               </div>
-              <h3 className="font-serif text-2xl mb-3 text-cv-paper">
+              <h3 className="font-serif text-2xl mb-3 text-white">
                 {paso.titulo}
               </h3>
-              <p className="text-sm text-cv-paper/70 leading-relaxed">
+              <p className="text-sm text-white/70 leading-relaxed">
                 {paso.descripcion}
               </p>
 
               {i < pasos.length - 1 && (
                 <span
-                  className="hidden lg:block absolute top-1/2 -right-3 w-6 h-px bg-cv-ember/40"
+                  className="hidden lg:block absolute top-1/2 -right-3 w-6 h-px bg-gcv-green/40"
                   aria-hidden
                 />
               )}

@@ -5,11 +5,6 @@ import { Plus, Minus } from "lucide-react";
 
 const preguntas = [
   {
-    pregunta: "¿Trabajan con dependencias de gobierno?",
-    respuesta:
-      "Sí. Casa Vázquez está dada de alta como proveedor en padrones públicos y cumple con la documentación requerida para licitaciones (RFC, opinión positiva del SAT, IMSS e INFONAVIT, certificaciones aplicables). Solicítanos la lista completa por correo.",
-  },
-  {
     pregunta: "¿Cuánto tarda una cotización formal?",
     respuesta:
       "Menos de 24 horas hábiles para casos estándar. Para proyectos que requieren visita técnica, agendamos en las siguientes 48 horas y entregamos cotización dentro de las 72 horas posteriores a la visita.",
@@ -42,23 +37,23 @@ export function FAQ() {
   return (
     <section
       id="faq"
-      className="relative py-24 lg:py-40 bg-cv-paper text-cv-obsidian"
+      className="relative py-24 lg:py-40 bg-gcv-cream text-gcv-charcoal"
     >
       <div className="max-w-5xl mx-auto px-6 lg:px-12">
         <div className="flex items-center gap-3 mb-12">
-          <span className="h-px w-12 bg-cv-ember" aria-hidden />
-          <span className="font-display text-[10px] tracking-[0.3em] uppercase text-cv-rust">
+          <span className="h-px w-12 bg-gcv-green" aria-hidden />
+          <span className="font-display text-[10px] tracking-[0.3em] uppercase text-gcv-green">
             Capítulo 07 · Preguntas frecuentes
           </span>
         </div>
 
-        <h2 className="font-serif font-light text-5xl lg:text-7xl leading-[1.05] tracking-tightest mb-16 max-w-3xl">
+        <h2 className="font-serif font-light text-5xl lg:text-7xl leading-[1.05] tracking-tightest mb-16 max-w-3xl text-gcv-charcoal">
           Resolvemos las
           <br />
-          <span className="italic">dudas obvias primero.</span>
+          <span className="italic text-gcv-green">dudas obvias primero.</span>
         </h2>
 
-        <ul className="divide-y divide-cv-obsidian/10 border-y border-cv-obsidian/10">
+        <ul className="divide-y divide-gcv-charcoal/10 border-y border-gcv-charcoal/10">
           {preguntas.map((p, i) => {
             const isOpen = abierto === i;
             return (
@@ -68,11 +63,11 @@ export function FAQ() {
                   className="w-full text-left py-6 lg:py-8 flex items-start justify-between gap-6 group"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-serif text-xl lg:text-2xl leading-tight group-hover:text-cv-rust transition-colors">
+                  <span className="font-serif text-xl lg:text-2xl leading-tight text-gcv-charcoal group-hover:text-gcv-green transition-colors">
                     {p.pregunta}
                   </span>
                   <span
-                    className="shrink-0 mt-1 text-cv-rust"
+                    className="shrink-0 mt-1 text-gcv-green"
                     aria-hidden
                   >
                     {isOpen ? <Minus size={24} /> : <Plus size={24} />}
@@ -86,7 +81,7 @@ export function FAQ() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="text-base lg:text-lg text-cv-steel leading-relaxed pr-12">
+                    <p className="text-base lg:text-lg text-gcv-graphite leading-relaxed pr-12">
                       {p.respuesta}
                     </p>
                   </div>
