@@ -83,29 +83,41 @@ export const schemaLocalBusiness = {
     itemListElement: [
       {
         "@type": "Offer",
+        url: `${SITE_URL}/pinturas-prisa`,
         itemOffered: {
           "@type": "Service",
           name: "Pinturas e impermeabilizantes",
-          provider: { "@type": "Organization", name: "Pinturas Prisa" },
+          provider: {
+            "@type": "Organization",
+            name: "Pinturas Prisa",
+            url: `${SITE_URL}/pinturas-prisa`,
+          },
         },
       },
       {
         "@type": "Offer",
+        url: `${SITE_URL}/grupo-heyna`,
         itemOffered: {
           "@type": "Service",
           name: "Renta de maquinaria",
           provider: {
             "@type": "Organization",
             name: "Grupo Constructor Heyna",
+            url: `${SITE_URL}/grupo-heyna`,
           },
         },
       },
       {
         "@type": "Offer",
+        url: `${SITE_URL}/disensa`,
         itemOffered: {
           "@type": "Service",
           name: "Ferretería y materiales",
-          provider: { "@type": "Organization", name: "Disensa" },
+          provider: {
+            "@type": "Organization",
+            name: "Disensa",
+            url: `${SITE_URL}/disensa`,
+          },
         },
       },
     ],

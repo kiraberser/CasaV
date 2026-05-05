@@ -8,42 +8,76 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Casa Vázquez (matriz)
+        // Casa Vázquez (matriz) — heredada (sucursales aún la usan)
         cv: {
-          obsidian: "#0A0E13",       // negro casi puro, autoridad
-          steel: "#1F2937",          // acero industrial
-          concrete: "#3A4452",       // concreto
-          mortar: "#8B939F",         // mortero
-          paper: "#F4F1EB",          // papel/blueprint
-          ember: "#E5572B",          // brasa, acento principal
-          rust: "#B84118",           // óxido, acento profundo
+          obsidian: "#0A0E13",
+          steel: "#1F2937",
+          concrete: "#3A4452",
+          mortar: "#8B939F",
+          paper: "#F4F1EB",
+          ember: "#E5572B",
+          rust: "#B84118",
         },
-        // Pinturas Prisa
-        prisa: {
-          red: "#D32027",
-          deep: "#8B1518",
-          cream: "#FAF6F0",
+        // Grupo Casa Vázquez (GCV) — branding actual de la home
+        gcv: {
+          green: "#1B7A3D",
+          greenDeep: "#145A2C",
+          greenLight: "#DCEEDF",
+          cream: "#F0F0EE",
+          paper: "#FFFFFF",
+          charcoal: "#1A1A1A",
+          graphite: "#4A4A4A",
+          line: "#E5E5E5",
         },
-        // Grupo Heyna
+        // Grupo Heyna — brutalista B/N
         heyna: {
-          graphite: "#2A2D33",
-          carbon: "#16181C",
+          black: "#0A0A0A",
+          smoke: "#1A1A1A",
+          ash: "#8A8A8A",
           chrome: "#E8EAED",
+          white: "#FFFFFF",
         },
-        // Disensa
+        // Pinturas Prisa — corporativo tricolor
+        prisa: {
+          navy: "#15366B",
+          navyDeep: "#0E2451",
+          white: "#FFFFFF",
+          red: "#E30613",
+          coral: "#F25C3D",
+          orange: "#F39200",
+          yellow: "#FFB81C",
+        },
+        // Disensa — retail rojo + amarillo
         disensa: {
-          slate: "#2C3338",
-          steel: "#4A5159",
-          ice: "#F0F2F5",
+          red: "#E63946",
+          redDeep: "#C2293A",
+          white: "#FFFFFF",
+          yellow: "#FFD500",
+          yellowDeep: "#F9C80E",
+          shadow: "#2A1518",
         },
       },
       fontFamily: {
-        display: ['"Space Mono"', "monospace"],
-        sans: ['"Inter Tight"', "system-ui", "sans-serif"],
-        serif: ['"Fraunces"', "Georgia", "serif"],
+        display: ["var(--font-space-mono)", "monospace"],
+        sans: ["var(--font-inter-tight)", "system-ui", "sans-serif"],
+        serif: ["var(--font-fraunces)", "Georgia", "serif"],
+        // Heyna
+        "heyna-display": ["var(--font-oswald)", "Impact", "sans-serif"],
+        "heyna-body": ["var(--font-inter-tight)", "system-ui", "sans-serif"],
+        // Prisa
+        "prisa-display": ["var(--font-saira)", "system-ui", "sans-serif"],
+        "prisa-body": ["var(--font-saira)", "system-ui", "sans-serif"],
+        // Disensa
+        "disensa-display": ["var(--font-nunito)", "system-ui", "sans-serif"],
+        "disensa-body": [
+          "var(--font-barlow-condensed)",
+          "system-ui",
+          "sans-serif",
+        ],
       },
       letterSpacing: {
         tightest: "-0.04em",
+        ultrawide: "0.4em",
       },
       animation: {
         "fade-up": "fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",

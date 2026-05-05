@@ -11,13 +11,13 @@ export const pinturasPrisa: Empresa = {
   telefonoFormatoLink: "+522321480361",
   whatsapp: "5212321480361",
   email: "cotizaciones@mycasavazquez.com",
-  logo: "https://mycasavazquez.com/wp-content/uploads/2026/05/PinturasPrisa.jpeg",
+  logo: "/logos/PinturasPrisa.jpeg",
   identidad: {
-    fondoPrincipal: "#D32027",
-    fondoSecundario: "#8B1518",
-    textoSobreFondo: "#FAF6F0",
-    acento: "#FAF6F0",
-    acentoOscuro: "#0A0E13",
+    fondoPrincipal: "#15366B",
+    fondoSecundario: "#0E2451",
+    textoSobreFondo: "#FFFFFF",
+    acento: "#E30613",
+    acentoOscuro: "#F39200",
   },
   servicios: [
     "Pinturas para interiores y exteriores",
@@ -26,4 +26,22 @@ export const pinturasPrisa: Empresa = {
     "Asesoría técnica en obra",
     "Entrega a obra",
   ],
+  marca: {
+    colores: {
+      fondo: "#15366B",
+      fondoSecundario: "#0E2451",
+      texto: "#FFFFFF",
+      acento1: "#E30613",
+      acento2: "#F25C3D",
+      acento3: "#F39200",
+    },
+    tipografia: {
+      wordmark: "font-prisa-display",
+      titulo: "font-prisa-display",
+      cuerpo: "font-prisa-body",
+    },
+    tono: "corporativo",
+    tagline: "PINTA BIEN TU VIDA",
+    taglineSecundario: "Color que dura. Acabados que se notan.",
+  },
 };

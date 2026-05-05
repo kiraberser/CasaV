@@ -7,23 +7,23 @@ export function Divisiones() {
   return (
     <section
       id="divisiones"
-      className="relative py-24 lg:py-40 bg-cv-obsidian text-cv-paper overflow-hidden"
+      className="relative py-24 lg:py-40 bg-gcv-cream text-gcv-charcoal overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center gap-3 mb-12">
-          <span className="h-px w-12 bg-cv-ember" aria-hidden />
-          <span className="font-display text-[10px] tracking-[0.3em] uppercase text-cv-ember">
+          <span className="h-px w-12 bg-gcv-green" aria-hidden />
+          <span className="font-display text-[10px] tracking-[0.3em] uppercase text-gcv-green">
             Capítulo 03 · Tres divisiones
           </span>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 mb-20">
-          <h2 className="lg:col-span-7 font-serif font-light text-5xl lg:text-7xl leading-[1.05] tracking-tightest">
+          <h2 className="lg:col-span-7 font-serif font-light text-5xl lg:text-7xl leading-[1.05] tracking-tightest text-gcv-charcoal">
             Especialización,
             <br />
-            <span className="italic text-cv-ember">no improvisación.</span>
+            <span className="italic text-gcv-green">no improvisación.</span>
           </h2>
-          <p className="lg:col-span-5 lg:col-start-8 text-lg text-cv-paper/70 leading-relaxed self-end">
+          <p className="lg:col-span-5 lg:col-start-8 text-lg text-gcv-graphite leading-relaxed self-end">
             Cada división tiene su propio equipo, sus propios procesos y su propia
             identidad. Eso es lo que nos permite cumplir, una y otra vez, sin
             margen de error.
@@ -129,14 +129,14 @@ function TarjetaDivision({
 
         <div className="lg:col-span-3 flex lg:justify-end items-end">
           <Link
-            href={`#contacto?division=${division.id}`}
+            href={`/${division.id}`}
             className="group/btn inline-flex items-center gap-3 px-6 py-3 rounded-full font-semibold text-sm transition-all"
             style={{
               background: division.identidad.acento,
               color: division.identidad.fondoPrincipal,
             }}
           >
-            Cotizar con {division.nombre.split(" ")[0]}
+            Conocer {division.nombre.split(" ")[0]}
             <span
               className="transition-transform group-hover/btn:translate-x-1"
               aria-hidden

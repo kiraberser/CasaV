@@ -2,12 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
-
 :root {
-  --color-bg: #0a0e13;
-  --color-fg: #f4f1eb;
-  --color-accent: #e5572b;
+  --color-bg: #f0f0ee;
+  --color-fg: #1a1a1a;
+  --color-accent: #1b7a3d;
 }
 
 * {
@@ -22,7 +20,7 @@ html {
 }
 
 body {
-  font-family: "Inter Tight", system-ui, sans-serif;
+  font-family: var(--font-inter-tight), system-ui, sans-serif;
   background: var(--color-bg);
   color: var(--color-fg);
   overflow-x: hidden;
@@ -37,8 +35,8 @@ body {
 /* Subtle blueprint grid background utility */
 .bg-blueprint {
   background-image:
-    linear-gradient(rgba(244, 241, 235, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 241, 235, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(27, 122, 61, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 122, 61, 0.06) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
