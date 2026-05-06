@@ -86,7 +86,8 @@ export function ContactoSucursal({ empresa }: { empresa: Empresa }) {
             <FormularioCotizacion
               divisionInicial={empresa.id as DivisionId}
               origen={`landing-${empresa.id}`}
-              variante="claro"
+              colorTexto={texto}
+              colorAccento={acento}
             />
           </div>
         </div>

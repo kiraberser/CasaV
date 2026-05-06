@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, CSSProperties } from "react";
 import { divisiones } from "@/empresas";
 import type { DivisionId } from "@/cotizaciones/tipos";
 
@@ -10,29 +10,39 @@ type Estado = "idle" | "enviando" | "exito" | "error";
 type Props = {
   divisionInicial?: DivisionId;
   origen?: string;
-  variante?: "oscuro" | "claro";
+  /** Color del texto de labels, inputs y placeholders (hex). Default: #1A1A1A */
+  colorTexto?: string;
+  /** Color del botón de envío y focus de inputs (hex). Default: #1B7A3D */
+  colorAccento?: string;
 };
 
 export function FormularioCotizacion({
   divisionInicial = "general",
   origen = "landing-principal",
-  variante = "oscuro",
+  colorTexto = "#1A1A1A",
+  colorAccento = "#1B7A3D",
 }: Props = {}) {
   const [estado, setEstado] = useState<Estado>("idle");
   const [mensajeRespuesta, setMensajeRespuesta] = useState("");
   const [errores, setErrores] = useState<string[]>([]);
 
-  const esClaro = variante === "claro";
-  const claseLabel = esClaro
-    ? "block text-xs font-display tracking-widest uppercase text-current/60 mb-3"
-    : "block text-xs font-display tracking-widest uppercase text-white/60 mb-3";
-  const claseInput = esClaro
-    ? "w-full bg-transparent border border-current/20 px-4 py-3.5 rounded-xl text-current placeholder:text-current/40 focus:border-current focus:outline-none transition-colors"
-    : "w-full bg-transparent border border-white/20 px-4 py-3.5 rounded-xl text-white placeholder:text-white/30 focus:border-gcv-green focus:outline-none transition-colors";
-  const claseInputResize = `${claseInput} resize-none`;
-  const claseBoton = esClaro
-    ? "w-full md:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-gcv-green text-white font-semibold uppercase tracking-[0.15em] text-sm rounded-full transition-colors hover:bg-gcv-greenDeep disabled:opacity-60 disabled:cursor-not-allowed"
-    : "w-full md:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-gcv-green text-white font-semibold rounded-full hover:bg-gcv-greenDeep transition-colors disabled:opacity-60 disabled:cursor-not-allowed";
+  const labelStyle: CSSProperties = {
+    color: colorTexto,
+    opacity: 0.6,
+  };
+  const inputStyle: CSSProperties = {
+    color: colorTexto,
+    borderColor: `${colorTexto}33`,
+    outlineColor: colorAccento,
+  };
+  const placeholderClass = "placeholder:opacity-40";
+  const inputBase =
+    "w-full bg-transparent border px-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 transition-colors " +
+    placeholderClass;
+  const btnStyle: CSSProperties = {
+    background: colorAccento,
+    color: "#FFFFFF",
+  };
 
   async function manejarEnvio(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -90,25 +100,20 @@ export function FormularioCotizacion({
       onSubmit={manejarEnvio}
       className="space-y-6"
       aria-label="Formulario de cotización"
+      style={{ color: colorTexto }}
     >
       <div className="grid md:grid-cols-2 gap-6">
-        <Field label="Nombre" name="nombre" required claseLabel={claseLabel} claseInput={claseInput} />
-        <Field
-          label="Empresa (opcional)"
-          name="empresa"
-          required={false}
-          claseLabel={claseLabel}
-          claseInput={claseInput}
-        />
+        <Field label="Nombre" name="nombre" required labelStyle={labelStyle} inputStyle={inputStyle} inputBase={inputBase} />
+        <Field label="Empresa (opcional)" name="empresa" required={false} labelStyle={labelStyle} inputStyle={inputStyle} inputBase={inputBase} />
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        <Field label="Correo" name="email" type="email" required claseLabel={claseLabel} claseInput={claseInput} />
-        <Field label="Teléfono" name="telefono" type="tel" required claseLabel={claseLabel} claseInput={claseInput} />
+        <Field label="Correo" name="email" type="email" required labelStyle={labelStyle} inputStyle={inputStyle} inputBase={inputBase} />
+        <Field label="Teléfono" name="telefono" type="tel" required labelStyle={labelStyle} inputStyle={inputStyle} inputBase={inputBase} />
       </div>
 
       <div>
-        <label htmlFor="division" className={claseLabel}>
+        <label htmlFor="division" className="block text-xs font-display tracking-widest uppercase mb-3" style={labelStyle}>
           ¿Qué división te interesa? *
         </label>
         <select
@@ -116,7 +121,8 @@ export function FormularioCotizacion({
           name="division"
           required
           defaultValue={divisionInicial}
-          className={claseInput}
+          className={inputBase}
+          style={inputStyle}
         >
           <option value="general" className="bg-gcv-charcoal text-white">
             No estoy seguro / Información general
@@ -130,7 +136,7 @@ export function FormularioCotizacion({
       </div>
 
       <div>
-        <label htmlFor="mensaje" className={claseLabel}>
+        <label htmlFor="mensaje" className="block text-xs font-display tracking-widest uppercase mb-3" style={labelStyle}>
           Cuéntanos sobre tu proyecto *
         </label>
         <textarea
@@ -139,13 +145,14 @@ export function FormularioCotizacion({
           required
           rows={5}
           placeholder="Describe brevemente lo que necesitas: tipo de obra, fechas, ubicación, cantidades…"
-          className={claseInputResize}
+          className={`${inputBase} resize-none`}
+          style={inputStyle}
         />
       </div>
 
       {errores.length > 0 && (
         <ul
-          className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 text-sm text-red-200 space-y-1"
+          className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 text-sm text-red-400 space-y-1"
           role="alert"
         >
           {errores.map((e) => (
@@ -156,7 +163,8 @@ export function FormularioCotizacion({
 
       {estado === "exito" && (
         <p
-          className="bg-green-500/10 border border-green-500/30 rounded-xl p-4 text-sm text-green-200"
+          className="border rounded-xl p-4 text-sm"
+          style={{ borderColor: `${colorAccento}50`, background: `${colorAccento}15`, color: colorAccento }}
           role="status"
         >
           {mensajeRespuesta}
@@ -164,26 +172,22 @@ export function FormularioCotizacion({
       )}
 
       {estado === "error" && mensajeRespuesta && (
-        <p
-          className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 text-sm text-red-200"
-          role="alert"
-        >
+        <p className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 text-sm text-red-400" role="alert">
           {mensajeRespuesta}
         </p>
       )}
 
-      <button type="submit" disabled={estado === "enviando"} className={claseBoton}>
+      <button
+        type="submit"
+        disabled={estado === "enviando"}
+        className="w-full md:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 font-semibold rounded-full transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
+        style={btnStyle}
+      >
         {estado === "enviando" ? "Enviando…" : "Enviar solicitud"}
         {estado !== "enviando" && <span aria-hidden>→</span>}
       </button>
 
-      <p
-        className={
-          esClaro
-            ? "text-xs opacity-60 leading-relaxed"
-            : "text-xs text-white/50 leading-relaxed"
-        }
-      >
+      <p className="text-xs opacity-50 leading-relaxed" style={{ color: colorTexto }}>
         Al enviar este formulario aceptas nuestro{" "}
         <a href="/aviso-de-privacidad" className="underline">
           aviso de privacidad
@@ -199,19 +203,25 @@ function Field({
   name,
   type = "text",
   required = true,
-  claseLabel,
-  claseInput,
+  labelStyle,
+  inputStyle,
+  inputBase,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
-  claseLabel: string;
-  claseInput: string;
+  labelStyle: CSSProperties;
+  inputStyle: CSSProperties;
+  inputBase: string;
 }) {
   return (
     <div>
-      <label htmlFor={name} className={claseLabel}>
+      <label
+        htmlFor={name}
+        className="block text-xs font-display tracking-widest uppercase mb-3"
+        style={labelStyle}
+      >
         {label} {required && "*"}
       </label>
       <input
@@ -219,7 +229,8 @@ function Field({
         name={name}
         type={type}
         required={required}
-        className={claseInput}
+        className={inputBase}
+        style={inputStyle}
       />
     </div>
   );

@@ -76,7 +76,10 @@ export function Contacto() {
 
           <div className="lg:col-span-7">
             <div className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl">
-              <FormularioCotizacion variante="claro" />
+              <FormularioCotizacion
+                colorTexto="#1A1A1A"
+                colorAccento="#1B7A3D"
+              />
             </div>
           </div>
         </div>

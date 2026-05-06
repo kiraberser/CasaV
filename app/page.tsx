@@ -5,7 +5,6 @@ import { Marcas } from "@/ui/Marcas";
 import { Divisiones } from "@/ui/Divisiones";
 import { Proceso } from "@/ui/Proceso";
 import { Testimonios } from "@/ui/Testimonios";
-import { Blog } from "@/ui/Blog";
 import { FAQ } from "@/ui/FAQ";
 import { Contacto } from "@/ui/Contacto";
 import { Footer } from "@/ui/Footer";
@@ -23,7 +22,6 @@ export default function Home() {
         <Divisiones />
         <Proceso />
         <Testimonios />
-        <Blog />
         <FAQ />
         <Contacto />
       </main>
