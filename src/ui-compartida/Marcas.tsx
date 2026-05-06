@@ -3,23 +3,43 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+const IMG_URL =
+  "https://whitesmoke-caterpillar-904490.hostingersite.com/imagenes/Marcas/Marcas.jpeg";
+const IMG_W = 1358;
+const IMG_H = 679;
+const CARD_W = 240;
+const CARD_H = 140;
+
+// cx/cy = center del logo en la imagen original (px); zoom = ancho visible (px)
 const marcas = [
-  { id: "suacero", nombre: "Suacero", descripcion: "Acero y materiales metálicos" },
-  { id: "truper", nombre: "Truper", descripcion: "Herramientas y equipos" },
-  { id: "adhecym", nombre: "Adhecym", descripcion: "Adhesivos y selladores" },
-  { id: "curacreto", nombre: "Curacreto", descripcion: "Curado de concreto" },
-  { id: "mpower", nombre: "MPower", descripcion: "Materiales de construcción" },
-  { id: "cipsa", nombre: "Cipsa", descripcion: "Productos para construcción" },
-  { id: "aksi", nombre: "Aksi", descripcion: "Soluciones industriales" },
-  { id: "panel-rey", nombre: "Panel Rey", descripcion: "Tablaroca y plafones" },
-  { id: "holcim", nombre: "Holcim", descripcion: "Cemento y concreto" },
-  { id: "calidra", nombre: "Calidra", descripcion: "Cal y productos derivados" },
-  { id: "saint-gobain", nombre: "Saint-Gobain", descripcion: "Vidrio y aislamiento" },
-  { id: "eureka", nombre: "Eureka", descripcion: "Materiales especializados" },
-  { id: "ptm", nombre: "PTM", descripcion: "Productos técnicos y materiales" },
-  { id: "pasa", nombre: "PASA", descripcion: "Prefabricados y acabados" },
-  { id: "comex", nombre: "Comex", descripcion: "Pinturas y recubrimientos" },
+  { id: "suacero",     nombre: "Suacero",      descripcion: "Acero y materiales metálicos",     cx: 184,  cy: 181, zoom: 320 },
+  { id: "truper",      nombre: "Truper",        descripcion: "Herramientas y equipos",           cx: 558,  cy: 124, zoom: 280 },
+  { id: "cipsa",       nombre: "Cipsa",         descripcion: "Productos para construcción",      cx: 530,  cy: 243, zoom: 200 },
+  { id: "adhecym",     nombre: "Adhecym",       descripcion: "Adhesivos y selladores",           cx: 852,  cy: 153, zoom: 300 },
+  { id: "aksi",        nombre: "Aksi",          descripcion: "Soluciones industriales",          cx: 852,  cy: 266, zoom: 250 },
+  { id: "curacreto",   nombre: "Curacreto",     descripcion: "Curado de concreto",               cx: 1198, cy: 187, zoom: 300 },
+  { id: "mpower",      nombre: "MPower",        descripcion: "Materiales de construcción",       cx: 188,  cy: 334, zoom: 280 },
+  { id: "calidra",     nombre: "Calidra",       descripcion: "Cal y productos derivados",        cx: 530,  cy: 356, zoom: 280 },
+  { id: "saint-gobain",nombre: "Saint-Gobain",  descripcion: "Vidrio y aislamiento",             cx: 864,  cy: 419, zoom: 330 },
+  { id: "panel-rey",   nombre: "Panel Rey",     descripcion: "Tablaroca y plafones",             cx: 1215, cy: 351, zoom: 300 },
+  { id: "holcim",      nombre: "Holcim",        descripcion: "Cemento y concreto",               cx: 180,  cy: 453, zoom: 280 },
+  { id: "pasa",        nombre: "PASA",          descripcion: "Prefabricados y acabados",         cx: 525,  cy: 503, zoom: 250 },
+  { id: "eureka",      nombre: "Eureka",        descripcion: "Materiales especializados",        cx: 1215, cy: 464, zoom: 280 },
+  { id: "ptm",         nombre: "PTM",           descripcion: "Productos técnicos y materiales",  cx: 180,  cy: 526, zoom: 250 },
 ];
+
+type Marca = typeof marcas[0];
+
+function logoStyle(m: Marca) {
+  const scale = CARD_W / m.zoom;
+  return {
+    backgroundImage: `url(${IMG_URL})`,
+    backgroundSize: `${Math.round(IMG_W * scale)}px ${Math.round(IMG_H * scale)}px`,
+    backgroundPosition: `${Math.round(CARD_W / 2 - m.cx * scale)}px ${Math.round(CARD_H / 2 - m.cy * scale)}px`,
+    backgroundRepeat: "no-repeat" as const,
+    backgroundColor: "#fff",
+  };
+}
 
 const VISIBLE_DESKTOP = 4;
 const INTERVAL_MS = 4000;
@@ -31,21 +51,16 @@ export function Marcas() {
   const total = marcas.length;
 
   const go = useCallback(
-    (index: number) => {
-      setCurrent(((index % total) + total) % total);
-    },
+    (index: number) => setCurrent(((index % total) + total) % total),
     [total]
   );
-
   const prev = useCallback(() => go(current - 1), [current, go]);
   const next = useCallback(() => go(current + 1), [current, go]);
 
   useEffect(() => {
     if (!playing) return;
     timerRef.current = setInterval(() => go(current + 1), INTERVAL_MS);
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
+    return () => { if (timerRef.current) clearInterval(timerRef.current); };
   }, [playing, current, go]);
 
   useEffect(() => {
@@ -57,7 +72,6 @@ export function Marcas() {
     return () => window.removeEventListener("keydown", handler);
   }, [prev, next]);
 
-  // Visible indices for desktop (sliding window)
   const visibleIndices = Array.from(
     { length: VISIBLE_DESKTOP },
     (_, i) => (current + i) % total
@@ -86,12 +100,7 @@ export function Marcas() {
             </h2>
           </div>
 
-          {/* Counter */}
-          <div
-            className="shrink-0 self-end"
-            aria-live="polite"
-            aria-atomic="true"
-          >
+          <div className="shrink-0 self-end" aria-live="polite" aria-atomic="true">
             <span className="font-display text-xs tracking-widest text-gcv-green">
               {current + 1}
             </span>
@@ -101,44 +110,49 @@ export function Marcas() {
           </div>
         </div>
 
-        {/* Carousel track */}
-        <div className="relative">
-          {/* Desktop: 4 cards */}
-          <div
-            className="hidden lg:grid grid-cols-4 gap-6"
-            aria-label={`Mostrando marcas ${current + 1} a ${Math.min(current + VISIBLE_DESKTOP, total)} de ${total}`}
-          >
-            {visibleIndices.map((idx, pos) => {
-              const marca = marcas[idx];
-              return (
+        {/* Desktop: 4 cards */}
+        <div className="hidden lg:grid grid-cols-4 gap-5">
+          {visibleIndices.map((idx, pos) => {
+            const m = marcas[idx];
+            return (
+              <div
+                key={`${m.id}-${pos}`}
+                className="group rounded-2xl border border-gcv-green/20 overflow-hidden shadow-sm hover:border-gcv-green hover:shadow-md transition-all duration-300"
+              >
+                {/* Logo sprite */}
                 <div
-                  key={`${marca.id}-${pos}`}
-                  className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-gcv-green/20 bg-white p-8 text-center transition-all duration-300 hover:border-gcv-green hover:shadow-lg hover:shadow-gcv-green/10"
-                >
-                  <div className="h-14 w-14 rounded-full bg-gcv-green/10 flex items-center justify-center text-gcv-green font-display font-bold text-lg group-hover:bg-gcv-green group-hover:text-white transition-colors">
-                    {marca.nombre.charAt(0)}
-                  </div>
-                  <p className="font-display font-bold text-sm tracking-wide uppercase text-gcv-charcoal group-hover:text-gcv-green transition-colors">
-                    {marca.nombre}
+                  className="w-full transition-transform duration-300 group-hover:scale-105"
+                  style={{ height: CARD_H, ...logoStyle(m) }}
+                  role="img"
+                  aria-label={m.nombre}
+                />
+                {/* Label */}
+                <div className="bg-white px-4 py-3 border-t border-gcv-green/10">
+                  <p className="font-display font-bold text-xs tracking-wide uppercase text-gcv-charcoal group-hover:text-gcv-green transition-colors">
+                    {m.nombre}
                   </p>
-                  <p className="text-xs text-gcv-charcoal/50 leading-snug">
-                    {marca.descripcion}
+                  <p className="text-[11px] text-gcv-charcoal/50 leading-snug mt-0.5">
+                    {m.descripcion}
                   </p>
                 </div>
-              );
-            })}
-          </div>
-
-          {/* Mobile: 1 card */}
-          <div className="lg:hidden flex items-center justify-center">
-            <div className="group flex flex-col items-center justify-center gap-4 rounded-2xl border border-gcv-green/20 bg-white p-10 text-center w-full max-w-xs transition-all duration-300">
-              <div className="h-20 w-20 rounded-full bg-gcv-green/10 flex items-center justify-center text-gcv-green font-display font-bold text-2xl">
-                {marcas[current].nombre.charAt(0)}
               </div>
-              <p className="font-display font-bold text-base tracking-wide uppercase text-gcv-charcoal">
+            );
+          })}
+        </div>
+
+        {/* Mobile: 1 card */}
+        <div className="lg:hidden flex justify-center">
+          <div className="rounded-2xl border border-gcv-green/20 overflow-hidden shadow-sm w-full max-w-xs">
+            <div
+              style={{ height: CARD_H + 20, ...logoStyle(marcas[current]) }}
+              role="img"
+              aria-label={marcas[current].nombre}
+            />
+            <div className="bg-white px-4 py-3 border-t border-gcv-green/10 text-center">
+              <p className="font-display font-bold text-xs tracking-wide uppercase text-gcv-charcoal">
                 {marcas[current].nombre}
               </p>
-              <p className="text-sm text-gcv-charcoal/50 leading-snug">
+              <p className="text-[11px] text-gcv-charcoal/50 leading-snug mt-0.5">
                 {marcas[current].descripcion}
               </p>
             </div>
@@ -146,52 +160,43 @@ export function Marcas() {
         </div>
 
         {/* Controls */}
-        <div className="mt-10 flex items-center justify-between gap-6">
-          {/* Prev / Next */}
+        <div className="mt-8 flex items-center justify-between gap-4">
           <div className="flex gap-3">
             <button
               onClick={prev}
               aria-label="Marca anterior"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-gcv-green/30 text-gcv-green transition-colors hover:bg-gcv-green hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gcv-green"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-gcv-green/30 text-gcv-green hover:bg-gcv-green hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gcv-green"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={18} />
             </button>
             <button
               onClick={next}
               aria-label="Siguiente marca"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-gcv-green/30 text-gcv-green transition-colors hover:bg-gcv-green hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gcv-green"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-gcv-green/30 text-gcv-green hover:bg-gcv-green hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gcv-green"
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={18} />
             </button>
           </div>
 
-          {/* Dot indicators */}
-          <div
-            className="flex flex-wrap justify-center gap-2"
-            role="tablist"
-            aria-label="Navegar a marca"
-          >
-            {marcas.map((marca, i) => (
+          <div className="flex flex-wrap justify-center gap-1.5" role="tablist" aria-label="Navegar a marca">
+            {marcas.map((m, i) => (
               <button
-                key={marca.id}
+                key={m.id}
                 role="tab"
                 aria-selected={i === current}
-                aria-label={`Ir a ${marca.nombre}`}
+                aria-label={`Ir a ${m.nombre}`}
                 onClick={() => go(i)}
-                className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gcv-green ${
-                  i === current
-                    ? "w-6 bg-gcv-green"
-                    : "w-2 bg-gcv-green/25 hover:bg-gcv-green/50"
+                className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gcv-green ${
+                  i === current ? "w-5 bg-gcv-green" : "w-1.5 bg-gcv-green/25 hover:bg-gcv-green/50"
                 }`}
               />
             ))}
           </div>
 
-          {/* Play/Pause */}
           <button
             onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? "Pausar rotación automática" : "Reanudar rotación automática"}
-            className="text-xs font-display tracking-widest uppercase text-gcv-green/60 hover:text-gcv-green transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gcv-green rounded"
+            aria-label={playing ? "Pausar rotación" : "Reanudar rotación"}
+            className="text-[11px] font-display tracking-widest uppercase text-gcv-green/50 hover:text-gcv-green transition-colors focus-visible:outline-none rounded"
           >
             {playing ? "Pausar" : "Reanudar"}
           </button>
