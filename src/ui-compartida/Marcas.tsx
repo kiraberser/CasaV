@@ -131,9 +131,6 @@ export function Marcas() {
                   <p className="font-display font-bold text-xs tracking-wide uppercase text-gcv-charcoal group-hover:text-gcv-green transition-colors">
                     {m.nombre}
                   </p>
-                  <p className="text-[11px] text-gcv-charcoal/50 leading-snug mt-0.5">
-                    {m.descripcion}
-                  </p>
                 </div>
               </div>
             );
@@ -151,9 +148,6 @@ export function Marcas() {
             <div className="bg-white px-4 py-3 border-t border-gcv-green/10 text-center">
               <p className="font-display font-bold text-xs tracking-wide uppercase text-gcv-charcoal">
                 {marcas[current].nombre}
-              </p>
-              <p className="text-[11px] text-gcv-charcoal/50 leading-snug mt-0.5">
-                {marcas[current].descripcion}
               </p>
             </div>
           </div>
