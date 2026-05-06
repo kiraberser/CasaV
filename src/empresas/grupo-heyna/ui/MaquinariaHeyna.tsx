@@ -2,34 +2,52 @@ import Image from "next/image";
 
 const maquinas = [
   {
-    id: "generador",
-    tipo: "Generador de Luz",
-    modelo: "GEN 2310173A0105",
-    imagen: "/imagenes/heyna/generador.jpeg",
-  },
-  {
     id: "retro-martillo",
     tipo: "Retroexcavadora B80C 4×4",
     modelo: "Martillo",
-    imagen: "/imagenes/heyna/retroexcavadora-martillo.jpeg",
+    imagen: "/imagenes/heyna/RetroExcavadoraB80C4X4MARTILLO.jpeg",
   },
   {
     id: "retro-extension",
     tipo: "Retroexcavadora B80C 4×4",
     modelo: "Extension",
-    imagen: "/imagenes/heyna/retroexcavadora-extension.jpeg",
+    imagen: "/imagenes/heyna/RetroExcavadoraB80C4X4EXTENSION.jpeg",
   },
   {
     id: "mini-cargador",
     tipo: "Mini-Cargador",
     modelo: "318-E",
-    imagen: "/imagenes/heyna/mini-cargador.jpeg",
+    imagen: "/imagenes/heyna/MiniCargador318-E.jpeg",
+  },
+  {
+    id: "generador",
+    tipo: "Generador de Luz",
+    modelo: "GEN",
+    imagen: "/imagenes/heyna/GeneradorDeLuxGEN.jpeg",
   },
   {
     id: "bailarina",
     tipo: "Bailarina Compactadora",
     modelo: "BA700H",
-    imagen: "/imagenes/heyna/bailarina.jpeg",
+    imagen: "/imagenes/heyna/BailarinaCompactadoraBA700H.jpeg",
+  },
+  {
+    id: "martillo-demoledor",
+    tipo: "Martillo Demoledor",
+    modelo: "D25980",
+    imagen: "/imagenes/heyna/MartilloDemoledorD25980.jpeg",
+  },
+  {
+    id: "resolvedora",
+    tipo: "Resolvedora",
+    modelo: "Ultra-10",
+    imagen: "/imagenes/heyna/ResolvedoraUltra-10.jpeg",
+  },
+  {
+    id: "kit-andamios",
+    tipo: "Kit de Andamios",
+    modelo: "Industrial",
+    imagen: "/imagenes/heyna/KitDeAndamios.jpeg",
   },
 ];
 
@@ -61,15 +79,15 @@ export function MaquinariaHeyna() {
           </p>
         </div>
 
-        {/* Grid 3+2 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-heyna-white/10 border border-heyna-white/10">
+        {/* Grid 4+4 desktop, 2 tablet, 1 mobile */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-heyna-white/10 border border-heyna-white/10">
           {maquinas.map((m) => (
             <TarjetaMaquina key={m.id} maquina={m} />
           ))}
         </div>
 
         {/* CTA */}
-        <div className="mt-12 flex items-center gap-6">
+        <div className="mt-12 flex items-center gap-6 flex-wrap">
           <a
             href="#contacto"
             className="inline-flex items-center gap-3 px-8 py-4 border border-heyna-white text-heyna-white font-heyna-display font-bold text-sm uppercase tracking-widest hover:bg-heyna-white hover:text-heyna-black transition-colors"
@@ -99,25 +117,25 @@ function TarjetaMaquina({
           alt={`${maquina.tipo} ${maquina.modelo}`}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         />
-        {/* Dark overlay on hover */}
-        <div className="absolute inset-0 bg-heyna-black/0 group-hover:bg-heyna-black/30 transition-colors duration-300" />
+        {/* Overlay gradient bottom */}
+        <div className="absolute inset-0 bg-gradient-to-t from-heyna-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </div>
 
       {/* Info */}
-      <div className="p-6 border-t border-heyna-white/10">
-        <p className="font-heyna-body text-[10px] tracking-[0.35em] uppercase opacity-50 mb-1">
+      <div className="p-5 border-t border-heyna-white/10">
+        <p className="font-heyna-body text-[9px] tracking-[0.35em] uppercase opacity-50 mb-1">
           {maquina.tipo}
         </p>
-        <h3 className="font-heyna-display font-bold text-2xl lg:text-3xl uppercase tracking-tight leading-none group-hover:opacity-70 transition-opacity">
+        <h3 className="font-heyna-display font-bold text-xl lg:text-2xl uppercase tracking-tight leading-none group-hover:opacity-70 transition-opacity">
           {maquina.modelo}
         </h3>
       </div>
 
       {/* Corner accent */}
       <div
-        className="absolute top-0 right-0 w-0 h-0 border-t-[40px] border-r-[40px] border-t-transparent border-r-heyna-white/10 group-hover:border-r-heyna-white/20 transition-colors"
+        className="absolute top-0 right-0 w-0 h-0 border-t-[36px] border-r-[36px] border-t-transparent border-r-heyna-white/10 group-hover:border-r-heyna-white/25 transition-colors"
         aria-hidden
       />
     </article>
