@@ -6,6 +6,7 @@ import { FooterSucursal } from "@/ui/sucursales/FooterSucursal";
 import { ContactoSucursal } from "@/ui/sucursales/ContactoSucursal";
 import { WhatsAppFlotanteSucursal } from "@/ui/sucursales/WhatsAppFlotanteSucursal";
 import { HeroHeyna } from "@/empresas/grupo-heyna/ui/HeroHeyna";
+import { MaquinariaHeyna } from "@/empresas/grupo-heyna/ui/MaquinariaHeyna";
 import { ServiciosHeyna } from "@/empresas/grupo-heyna/ui/ServiciosHeyna";
 import { SobreHeyna } from "@/empresas/grupo-heyna/ui/SobreHeyna";
 
@@ -23,6 +24,7 @@ export default function PaginaGrupoHeyna() {
       <NavbarSucursal empresa={grupoHeyna} />
       <main>
         <HeroHeyna />
+        <MaquinariaHeyna />
         <ServiciosHeyna />
         <SobreHeyna />
         <ContactoSucursal empresa={grupoHeyna} />
