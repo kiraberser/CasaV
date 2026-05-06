@@ -3,31 +3,29 @@
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 
+const LOREM =
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
+
 const preguntas = [
   {
     pregunta: "¿Cuánto tarda una cotización formal?",
-    respuesta:
-      "Menos de 24 horas hábiles para casos estándar. Para proyectos que requieren visita técnica, agendamos en las siguientes 48 horas y entregamos cotización dentro de las 72 horas posteriores a la visita.",
+    respuesta: LOREM,
   },
   {
     pregunta: "¿La maquinaria incluye operador y mantenimiento?",
-    respuesta:
-      "Depende de la modalidad. Ofrecemos renta seca (solo equipo) y renta con operador certificado. El mantenimiento preventivo está incluido en ambas modalidades; el correctivo durante la renta lo cubrimos nosotros si la falla no es por mal uso.",
+    respuesta: LOREM,
   },
   {
     pregunta: "¿Qué métodos de pago aceptan?",
-    respuesta:
-      "Transferencia bancaria, depósito en ventanilla, cheque y tarjeta. Para clientes recurrentes con buen historial trabajamos con líneas de crédito a 15 o 30 días previa autorización.",
+    respuesta: LOREM,
   },
   {
     pregunta: "¿Cubren toda la región o solo cierta zona?",
-    respuesta:
-      "Operamos principalmente en la zona centro y atendemos proyectos en estados vecinos según volumen y duración. Para obras fuera de cobertura habitual cotizamos el flete por separado.",
+    respuesta: LOREM,
   },
   {
     pregunta: "¿Emiten facturación electrónica al momento?",
-    respuesta:
-      "Sí, todas nuestras operaciones se facturan electrónicamente con CFDI 4.0. Te enviamos el XML y el PDF al correo en cuanto se confirma el pago.",
+    respuesta: LOREM,
   },
 ];
 
@@ -66,10 +64,7 @@ export function FAQ() {
                   <span className="font-serif text-xl lg:text-2xl leading-tight text-gcv-charcoal group-hover:text-gcv-green transition-colors">
                     {p.pregunta}
                   </span>
-                  <span
-                    className="shrink-0 mt-1 text-gcv-green"
-                    aria-hidden
-                  >
+                  <span className="shrink-0 mt-1 text-gcv-green" aria-hidden>
                     {isOpen ? <Minus size={24} /> : <Plus size={24} />}
                   </span>
                 </button>

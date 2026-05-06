@@ -11,7 +11,6 @@ const enlaces = [
   { href: "#divisiones", label: "Divisiones" },
   { href: "#proceso", label: "Proceso" },
   { href: "#testimonios", label: "Testimonios" },
-  { href: "#blog", label: "Blog" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -50,12 +49,7 @@ export function Navbar() {
             className="h-11 w-11 object-contain rounded-md"
             unoptimized
           />
-          <span
-            className={cn(
-              "font-sans font-bold text-sm tracking-wider uppercase transition-colors",
-              scrolled ? "text-gcv-charcoal" : "text-gcv-charcoal"
-            )}
-          >
+          <span className="font-sans font-bold text-sm tracking-wider uppercase text-gcv-charcoal">
             Grupo Casa Vázquez
           </span>
         </Link>
