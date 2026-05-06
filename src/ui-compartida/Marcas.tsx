@@ -12,20 +12,20 @@ const CARD_H = 140;
 
 // cx/cy = center del logo en la imagen original (px); zoom = ancho visible (px)
 const marcas = [
-  { id: "suacero",     nombre: "Suacero",      descripcion: "Acero y materiales metálicos",     cx: 184,  cy: 181, zoom: 320 },
-  { id: "truper",      nombre: "Truper",        descripcion: "Herramientas y equipos",           cx: 558,  cy: 124, zoom: 280 },
-  { id: "cipsa",       nombre: "Cipsa",         descripcion: "Productos para construcción",      cx: 530,  cy: 243, zoom: 200 },
-  { id: "adhecym",     nombre: "Adhecym",       descripcion: "Adhesivos y selladores",           cx: 852,  cy: 153, zoom: 300 },
-  { id: "aksi",        nombre: "Aksi",          descripcion: "Soluciones industriales",          cx: 852,  cy: 266, zoom: 250 },
-  { id: "curacreto",   nombre: "Curacreto",     descripcion: "Curado de concreto",               cx: 1198, cy: 187, zoom: 300 },
-  { id: "mpower",      nombre: "MPower",        descripcion: "Materiales de construcción",       cx: 188,  cy: 334, zoom: 280 },
-  { id: "calidra",     nombre: "Calidra",       descripcion: "Cal y productos derivados",        cx: 530,  cy: 356, zoom: 280 },
-  { id: "saint-gobain",nombre: "Saint-Gobain",  descripcion: "Vidrio y aislamiento",             cx: 864,  cy: 419, zoom: 330 },
-  { id: "panel-rey",   nombre: "Panel Rey",     descripcion: "Tablaroca y plafones",             cx: 1215, cy: 351, zoom: 300 },
-  { id: "holcim",      nombre: "Holcim",        descripcion: "Cemento y concreto",               cx: 180,  cy: 453, zoom: 280 },
-  { id: "pasa",        nombre: "PASA",          descripcion: "Prefabricados y acabados",         cx: 525,  cy: 503, zoom: 250 },
-  { id: "eureka",      nombre: "Eureka",        descripcion: "Materiales especializados",        cx: 1215, cy: 464, zoom: 280 },
-  { id: "ptm",         nombre: "PTM",           descripcion: "Productos técnicos y materiales",  cx: 180,  cy: 526, zoom: 250 },
+  { id: "suacero",     nombre: "Suacero",       cx: 184,  cy: 181, zoom: 320 },
+  { id: "truper",      nombre: "Truper",         cx: 558,  cy: 124, zoom: 280 },
+  { id: "cipsa",       nombre: "Cipsa",          cx: 530,  cy: 243, zoom: 200 },
+  { id: "adhecym",     nombre: "Adhecym",        cx: 852,  cy: 153, zoom: 300 },
+  { id: "aksi",        nombre: "Aksi",         cx: 852,  cy: 266, zoom: 250 },
+  { id: "curacreto",   nombre: "Curacreto",      cx: 1198, cy: 187, zoom: 300 },
+  { id: "mpower",      nombre: "MPower",         cx: 188,  cy: 334, zoom: 280 },
+  { id: "calidra",     nombre: "Calidra",         cx: 530,  cy: 356, zoom: 280 },
+  { id: "saint-gobain",nombre: "Saint-Gobain",   cx: 864,  cy: 419, zoom: 330 },
+  { id: "panel-rey",   nombre: "Panel Rey",      cx: 1215, cy: 351, zoom: 300 },
+  { id: "holcim",      nombre: "Holcim",         cx: 180,  cy: 453, zoom: 280 },
+  { id: "pasa",        nombre: "PASA",           cx: 525,  cy: 503, zoom: 250 },
+  { id: "eureka",      nombre: "Eureka",       cx: 1215, cy: 464, zoom: 280 },
+  { id: "ptm",         nombre: "PTM",            cx: 180,  cy: 526, zoom: 250 },
 ];
 
 type Marca = typeof marcas[0];

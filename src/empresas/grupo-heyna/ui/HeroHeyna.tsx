@@ -69,10 +69,9 @@ export function HeroHeyna() {
           </div>
 
           <div className="lg:col-span-5 lg:border-l lg:border-heyna-white/20 lg:pl-8 grid grid-cols-2 gap-6 lg:gap-8 self-end">
-            <Stat numero="500+" label="Obras servidas" />
+            <Stat numero="20+" label="Obras servidas" />
             <Stat numero="24h" label="Tiempo de respuesta" />
             <Stat numero="100%" label="Operadores certificados" />
-            <Stat numero="25" label="Años de operación" />
           </div>
         </div>
       </div>
