@@ -13,11 +13,11 @@ export const grupoHeyna: Empresa = {
   email: "gch@mycasavazquez.com",
   logo: "/logos/GrupoHeyna.jpeg",
   identidad: {
-    fondoPrincipal: "#0A0A0A",
-    fondoSecundario: "#1A1A1A",
+    fondoPrincipal: "#FF3D00",
+    fondoSecundario: "#0F172A",
     textoSobreFondo: "#FFFFFF",
     acento: "#FFFFFF",
-    acentoOscuro: "#8A8A8A",
+    acentoOscuro: "#D63400",
   },
   servicios: [
     "Excavadoras y retroexcavadoras",
@@ -28,11 +28,11 @@ export const grupoHeyna: Empresa = {
   ],
   marca: {
     colores: {
-      fondo: "#0A0A0A",
-      fondoSecundario: "#1A1A1A",
+      fondo: "#0F172A",
+      fondoSecundario: "#0F172A",
       texto: "#FFFFFF",
-      acento1: "#FFFFFF",
-      acento2: "#8A8A8A",
+      acento1: "#FF3D00",
+      acento2: "#FF6B35",
     },
     tipografia: {
       wordmark: "font-heyna-display",

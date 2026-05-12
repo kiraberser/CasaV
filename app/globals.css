@@ -76,3 +76,61 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ─── Heyna: Transport & Construction Patterns ─── */
+
+.heyna-tire-track {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 8px,
+    rgba(255, 61, 0, 0.04) 8px,
+    rgba(255, 61, 0, 0.04) 10px,
+    transparent 10px,
+    transparent 18px
+  );
+}
+
+.heyna-road-surface {
+  background-color: #374151;
+  position: relative;
+}
+
+.heyna-road-dashes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #FBBF24 0px,
+    #FBBF24 40px,
+    transparent 40px,
+    transparent 80px
+  );
+  animation: roadDash 3s linear infinite;
+}
+
+.heyna-hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #FF3D00 0px,
+    #FF3D00 10px,
+    #0F172A 10px,
+    #0F172A 20px
+  );
+  animation: hazardScroll 1.5s linear infinite;
+}
+
+.heyna-blueprint {
+  background-image:
+    linear-gradient(rgba(255, 61, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 61, 0, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes roadDash {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-80px); }
+}
+
+@keyframes hazardScroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 28.28px 0; }
+}
