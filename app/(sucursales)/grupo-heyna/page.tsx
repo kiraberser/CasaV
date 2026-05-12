@@ -14,7 +14,7 @@ export const metadata: Metadata = metadataDeSucursal(grupoHeyna);
 
 export default function PaginaGrupoHeyna() {
   return (
-    <div className="bg-heyna-black">
+    <div className="bg-heyna-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -4,49 +4,80 @@ export function HeroHeyna() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex flex-col justify-center bg-heyna-black text-heyna-white overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden"
+      style={{
+        background: "linear-gradient(135deg, #FF3D00 0%, #D63400 50%, #0F172A 100%)",
+      }}
     >
-      {/* Líneas brutalistas decorativas */}
+      {/* Hazard stripe top bar */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.04]"
+        className="absolute top-0 left-0 right-0 h-2 heyna-hazard-stripe z-10"
+        aria-hidden
+      />
+
+      {/* Blueprint grid overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.08]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
+            "linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
         }}
         aria-hidden
       />
-      <div
-        className="absolute top-0 left-0 right-0 h-px bg-heyna-white/40"
-        aria-hidden
-      />
-      <div
-        className="absolute bottom-0 left-0 right-0 h-px bg-heyna-white/40"
-        aria-hidden
-      />
 
-      <div className="absolute top-24 right-6 lg:right-12 font-heyna-display font-bold text-[120px] lg:text-[240px] leading-none opacity-[0.04] select-none pointer-events-none">
-        01
+      {/* Gear decoration - top right */}
+      <div
+        className="absolute -top-20 -right-20 lg:top-10 lg:right-10 w-[200px] h-[200px] lg:w-[300px] lg:h-[300px] opacity-[0.08] animate-gear-spin pointer-events-none"
+        aria-hidden
+      >
+        <GearSVG />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-12 w-full pt-32 pb-16 lg:pt-40 lg:pb-24">
+      {/* Gear decoration - bottom left */}
+      <div
+        className="absolute -bottom-16 -left-16 w-[160px] h-[160px] lg:w-[220px] lg:h-[220px] opacity-[0.06] animate-gear-spin-reverse pointer-events-none"
+        aria-hidden
+      >
+        <GearSVG />
+      </div>
+
+      {/* Excavator silhouette - right side */}
+      <div
+        className="absolute bottom-12 right-0 w-[300px] h-[200px] lg:w-[500px] lg:h-[300px] opacity-[0.07] pointer-events-none"
+        aria-hidden
+      >
+        <ExcavatorSVG />
+      </div>
+
+      {/* Dust particles */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
+        <div className="absolute bottom-0 left-[10%] w-2 h-2 bg-white/30 rounded-full animate-dust-1" />
+        <div className="absolute bottom-0 left-[30%] w-1.5 h-1.5 bg-white/20 rounded-full animate-dust-2" />
+        <div className="absolute bottom-0 left-[55%] w-1 h-1 bg-white/25 rounded-full animate-dust-3" />
+        <div className="absolute bottom-0 left-[75%] w-2 h-2 bg-white/15 rounded-full animate-dust-1" style={{ animationDelay: "3s" }} />
+        <div className="absolute bottom-0 left-[90%] w-1.5 h-1.5 bg-white/20 rounded-full animate-dust-2" style={{ animationDelay: "5s" }} />
+      </div>
+
+      {/* Main content */}
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-12 w-full pt-32 pb-24 lg:pt-40 lg:pb-32">
         <div className="flex items-center gap-3 mb-12 lg:mb-16">
-          <span className="h-px w-12 bg-heyna-white" aria-hidden />
-          <span className="font-heyna-body text-[10px] tracking-[0.4em] uppercase opacity-70">
-            División · Maquinaria
+          <span className="h-px w-12 bg-white/60" aria-hidden />
+          <span className="font-heyna-body text-[10px] tracking-[0.4em] uppercase text-white/70">
+            División · Maquinaria Pesada
           </span>
         </div>
 
-        <WordmarkHeyna className="mb-12 lg:mb-20 items-start" />
+        <WordmarkHeyna className="mb-12 lg:mb-20 items-start" variante="claro" />
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-7">
-            <h1 className="font-heyna-display font-bold text-4xl lg:text-6xl leading-[0.95] tracking-tight mb-8 uppercase">
+            <h1 className="font-heyna-display font-bold text-4xl sm:text-5xl lg:text-7xl leading-[0.95] tracking-tight mb-8 uppercase text-white">
               Maquinaria lista.
               <br />
-              <span className="opacity-60">Obra que avanza.</span>
+              <span className="text-white/60">Obra que avanza.</span>
             </h1>
-            <p className="font-heyna-body font-light text-base lg:text-xl leading-relaxed opacity-80 max-w-xl mb-10">
+            <p className="font-heyna-body font-light text-base lg:text-xl leading-relaxed text-white/80 max-w-xl mb-10">
               Renta de maquinaria pesada y equipo menor para obra civil, vivienda
               e infraestructura. Flota verificada, operadores certificados,
               respuesta medible.
@@ -54,26 +85,36 @@ export function HeroHeyna() {
             <div className="flex flex-wrap gap-4">
               <a
                 href="#contacto"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-heyna-white text-heyna-black font-bold text-sm uppercase tracking-[0.2em] hover:bg-heyna-chrome transition-colors"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-white text-heyna-orange font-heyna-display font-bold text-sm uppercase tracking-[0.2em] hover:bg-heyna-cream transition-colors rounded-lg shadow-lg"
               >
-                [ Cotizar equipo ]
+                Cotizar equipo
                 <span aria-hidden>→</span>
               </a>
               <a
-                href="#servicios"
-                className="inline-flex items-center gap-3 px-8 py-4 border border-heyna-white/30 text-heyna-white font-medium text-sm uppercase tracking-[0.2em] hover:border-heyna-white transition-colors"
+                href="#maquinaria"
+                className="inline-flex items-center gap-3 px-8 py-4 border-2 border-white/40 text-white font-heyna-display font-medium text-sm uppercase tracking-[0.2em] hover:border-white hover:bg-white/10 transition-colors rounded-lg"
               >
                 Ver flota
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-5 lg:border-l lg:border-heyna-white/20 lg:pl-8 grid grid-cols-2 gap-6 lg:gap-8 self-end">
+          <div className="lg:col-span-5 lg:border-l-2 lg:border-white/20 lg:pl-8 grid grid-cols-2 gap-6 lg:gap-8 self-end">
             <Stat numero="20+" label="Obras servidas" />
             <Stat numero="24h" label="Tiempo de respuesta" />
             <Stat numero="100%" label="Operadores certificados" />
+            <Stat numero="8" label="Equipos en flota" />
           </div>
         </div>
+      </div>
+
+      {/* Road divider at bottom */}
+      <div className="absolute bottom-0 left-0 right-0" aria-hidden>
+        <div className="h-3 bg-gray-600" />
+        <div className="h-1 bg-gray-500 flex overflow-hidden">
+          <div className="heyna-road-dashes h-full w-[200%] flex-shrink-0" />
+        </div>
+        <div className="h-3 bg-gray-600" />
       </div>
     </section>
   );
@@ -81,13 +122,41 @@ export function HeroHeyna() {
 
 function Stat({ numero, label }: { numero: string; label: string }) {
   return (
-    <div>
-      <div className="font-heyna-display font-bold text-3xl lg:text-5xl leading-none mb-2">
+    <div className="relative pl-4 border-l-2 border-white/30">
+      <div className="font-heyna-display font-bold text-3xl lg:text-5xl leading-none mb-2 text-white">
         {numero}
       </div>
-      <div className="font-heyna-body text-[10px] uppercase tracking-[0.3em] opacity-60">
+      <div className="font-heyna-body text-[10px] uppercase tracking-[0.3em] text-white/60">
         {label}
       </div>
     </div>
+  );
+}
+
+function GearSVG() {
+  return (
+    <svg viewBox="0 0 100 100" fill="currentColor" className="w-full h-full text-white">
+      <path d="M50 30a20 20 0 1 0 0 40 20 20 0 0 0 0-40zm0 30a10 10 0 1 1 0-20 10 10 0 0 1 0 20z" />
+      <path d="M54 4h-8v12.1a26.1 26.1 0 0 0-10.4 4.3L27.1 12 21.4 20l8.5 8.5A26 26 0 0 0 24 38.9H12v8h12a26 26 0 0 0 5.9 10.4L21.4 66 27 71.6l8.5-8.5a26.1 26.1 0 0 0 10.5 4.3V80h8V67.4a26.1 26.1 0 0 0 10.4-4.3L73 71.6 78.6 66l-8.5-8.5A26 26 0 0 0 76 47h12v-8H76a26 26 0 0 0-5.9-10.4L78.6 20 73 14.4l-8.5 8.5A26.1 26.1 0 0 0 54 18.6V4z" />
+    </svg>
+  );
+}
+
+function ExcavatorSVG() {
+  return (
+    <svg viewBox="0 0 500 300" fill="currentColor" className="w-full h-full text-white">
+      <rect x="20" y="200" width="200" height="60" rx="8" />
+      <rect x="40" y="160" width="120" height="50" rx="6" />
+      <rect x="50" y="170" width="40" height="30" rx="2" opacity="0.5" />
+      <circle cx="60" cy="280" r="30" />
+      <circle cx="60" cy="280" r="18" opacity="0.3" />
+      <circle cx="140" cy="280" r="30" />
+      <circle cx="140" cy="280" r="18" opacity="0.3" />
+      <circle cx="180" cy="280" r="20" />
+      <circle cx="180" cy="280" r="12" opacity="0.3" />
+      <rect x="130" y="100" width="16" height="70" rx="4" transform="rotate(-30 138 135)" />
+      <rect x="160" y="30" width="12" height="90" rx="3" transform="rotate(15 166 75)" />
+      <rect x="190" y="10" width="50" height="14" rx="3" transform="rotate(15 215 17)" />
+    </svg>
   );
 }

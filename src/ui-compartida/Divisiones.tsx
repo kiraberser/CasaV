@@ -71,16 +71,7 @@ function TarjetaDivision({
 
       <div className="grid lg:grid-cols-12 gap-8 relative">
         <div className="lg:col-span-3 flex items-start">
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 w-32 h-32 lg:w-40 lg:h-40 flex items-center justify-center overflow-hidden">
-            <Image
-              src={division.logo}
-              alt={`Logo ${division.nombre}`}
-              width={160}
-              height={160}
-              className="object-contain w-full h-full"
-              unoptimized
-            />
-          </div>
+          <LogoDivision division={division} />
         </div>
 
         <div className="lg:col-span-6">
@@ -133,7 +124,7 @@ function TarjetaDivision({
             className="group/btn inline-flex items-center gap-3 px-6 py-3 rounded-full font-semibold text-sm transition-all"
             style={{
               background: division.identidad.acento,
-              color: division.identidad.fondoPrincipal,
+              color: division.identidad.fondoSecundario,
             }}
           >
             Conocer {division.nombre.split(" ")[0]}
@@ -147,5 +138,33 @@ function TarjetaDivision({
         </div>
       </div>
     </article>
+  );
+}
+
+function LogoDivision({ division }: { division: Empresa }) {
+  const esBrillante =
+    division.identidad.fondoPrincipal.toLowerCase() !== "#0a0a0a" &&
+    division.identidad.fondoPrincipal.toLowerCase() !== "#0a0e13" &&
+    division.identidad.fondoPrincipal.toLowerCase() !== "#15366b" &&
+    !division.identidad.fondoPrincipal.startsWith("#0");
+
+  return (
+    <div
+      className="rounded-2xl p-4 w-32 h-32 lg:w-40 lg:h-40 flex items-center justify-center overflow-hidden"
+      style={{
+        background: esBrillante ? "transparent" : "rgba(255,255,255,0.1)",
+        backdropFilter: esBrillante ? undefined : "blur(8px)",
+      }}
+    >
+      <Image
+        src={division.logo}
+        alt={`Logo ${division.nombre}`}
+        width={160}
+        height={160}
+        className="object-contain w-full h-full"
+        style={esBrillante ? { mixBlendMode: "screen" } : undefined}
+        unoptimized
+      />
+    </div>
   );
 }

@@ -29,13 +29,17 @@ const config: Config = {
           graphite: "#4A4A4A",
           line: "#E5E5E5",
         },
-        // Grupo Heyna — brutalista B/N
+        // Grupo Heyna — industrial naranja
         heyna: {
-          black: "#0A0A0A",
-          smoke: "#1A1A1A",
-          ash: "#8A8A8A",
-          chrome: "#E8EAED",
+          orange: "#FF3D00",
+          "orange-dark": "#D63400",
+          "orange-light": "#FF6B35",
+          cream: "#FFF8F5",
           white: "#FFFFFF",
+          slate: "#0F172A",
+          gray: "#64748B",
+          "gray-light": "#F1F5F9",
+          steel: "#334155",
         },
         // Pinturas Prisa — corporativo tricolor
         prisa: {
@@ -83,6 +87,17 @@ const config: Config = {
         "fade-up": "fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",
         "fade-in": "fadeIn 0.8s ease-out forwards",
         "slide-marquee": "slideMarquee 40s linear infinite",
+        "gear-spin": "gearSpin 20s linear infinite",
+        "gear-spin-reverse": "gearSpin 25s linear infinite reverse",
+        "road-dash": "roadDash 3s linear infinite",
+        "float-gentle": "floatGentle 6s ease-in-out infinite",
+        "float-slow": "floatGentle 8s ease-in-out infinite",
+        "pulse-orange": "pulseOrange 3s ease-in-out infinite",
+        "hazard-scroll": "hazardScroll 1.5s linear infinite",
+        "dust-1": "dustRise 8s linear infinite",
+        "dust-2": "dustRise 12s linear 2s infinite",
+        "dust-3": "dustRise 10s linear 4s infinite",
+        "conveyor-slide": "conveyorSlide 30s linear infinite",
       },
       keyframes: {
         fadeUp: {
@@ -94,6 +109,34 @@ const config: Config = {
           "100%": { opacity: "1" },
         },
         slideMarquee: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        gearSpin: {
+          "0%": { transform: "rotate(0deg)" },
+          "100%": { transform: "rotate(360deg)" },
+        },
+        roadDash: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-200px)" },
+        },
+        floatGentle: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-12px)" },
+        },
+        pulseOrange: {
+          "0%, 100%": { boxShadow: "0 0 0 0 rgba(255, 61, 0, 0.4)" },
+          "50%": { boxShadow: "0 0 24px 6px rgba(255, 61, 0, 0.15)" },
+        },
+        hazardScroll: {
+          "0%": { backgroundPosition: "0 0" },
+          "100%": { backgroundPosition: "40px 0" },
+        },
+        dustRise: {
+          "0%": { transform: "translateY(0) scale(1)", opacity: "0.5" },
+          "100%": { transform: "translateY(-100vh) scale(0)", opacity: "0" },
+        },
+        conveyorSlide: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
