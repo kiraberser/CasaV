@@ -1,14 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
+
+const divisiones = [
+  { href: "/pinturas-prisa", label: "Pinturas Prisa", desc: "Pinturas e impermeabilizantes" },
+  { href: "/grupo-heyna", label: "Grupo Heyna", desc: "Maquinaria pesada" },
+  { href: "/disensa", label: "Disensa", desc: "Ferretería y materiales" },
+];
 
 const enlaces = [
   { href: "#nosotros", label: "Nosotros" },
-  { href: "#divisiones", label: "Divisiones" },
   { href: "#proceso", label: "Proceso" },
   { href: "#testimonios", label: "Testimonios" },
   { href: "#faq", label: "FAQ" },
@@ -17,12 +22,25 @@ const enlaces = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [divOpen, setDivOpen] = useState(false);
+  const [mobileDivOpen, setMobileDivOpen] = useState(false);
+  const dropdownRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDivOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   return (
@@ -66,6 +84,40 @@ export function Navbar() {
               </Link>
             </li>
           ))}
+
+          {/* Divisiones dropdown */}
+          <li className="relative" ref={dropdownRef}>
+            <button
+              onClick={() => setDivOpen(!divOpen)}
+              className="flex items-center gap-1 text-sm text-gcv-graphite hover:text-gcv-green transition-colors font-medium"
+            >
+              Divisiones
+              <ChevronDown
+                size={16}
+                className={cn("transition-transform duration-200", divOpen && "rotate-180")}
+              />
+            </button>
+
+            {divOpen && (
+              <div className="absolute top-full right-0 mt-3 w-72 bg-white rounded-xl shadow-xl border border-gcv-line overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+                {divisiones.map((d) => (
+                  <Link
+                    key={d.href}
+                    href={d.href}
+                    onClick={() => setDivOpen(false)}
+                    className="flex flex-col gap-0.5 px-5 py-4 hover:bg-gcv-stone/50 transition-colors border-b border-gcv-line last:border-b-0"
+                  >
+                    <span className="text-sm font-semibold text-gcv-charcoal">
+                      {d.label}
+                    </span>
+                    <span className="text-xs text-gcv-graphite">
+                      {d.desc}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </li>
         </ul>
 
         {/* Desktop CTA */}
@@ -73,7 +125,7 @@ export function Navbar() {
           href="#contacto"
           className="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 bg-gcv-green text-white font-semibold text-sm rounded-full hover:bg-gcv-greenDeep transition-colors"
         >
-          Get Started
+          Contáctanos
         </Link>
 
         {/* Mobile hamburger */}
@@ -101,13 +153,44 @@ export function Navbar() {
                 </Link>
               </li>
             ))}
+
+            {/* Mobile divisiones toggle */}
+            <li>
+              <button
+                onClick={() => setMobileDivOpen(!mobileDivOpen)}
+                className="flex items-center justify-between w-full text-gcv-graphite hover:text-gcv-green py-2 font-medium"
+              >
+                Divisiones
+                <ChevronDown
+                  size={18}
+                  className={cn("transition-transform duration-200", mobileDivOpen && "rotate-180")}
+                />
+              </button>
+              {mobileDivOpen && (
+                <ul className="ml-4 mt-2 space-y-2 border-l-2 border-gcv-green/20 pl-4">
+                  {divisiones.map((d) => (
+                    <li key={d.href}>
+                      <Link
+                        href={d.href}
+                        onClick={() => { setOpen(false); setMobileDivOpen(false); }}
+                        className="block py-2"
+                      >
+                        <span className="text-sm font-semibold text-gcv-charcoal">{d.label}</span>
+                        <span className="block text-xs text-gcv-graphite">{d.desc}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+
             <li>
               <Link
                 href="#contacto"
                 onClick={() => setOpen(false)}
                 className="block w-full text-center mt-4 px-5 py-3 bg-gcv-green text-white font-semibold rounded-full hover:bg-gcv-greenDeep transition-colors"
               >
-                Get Started
+                Contáctanos
               </Link>
             </li>
           </ul>

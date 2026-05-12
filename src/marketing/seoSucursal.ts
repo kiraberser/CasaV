@@ -6,7 +6,6 @@ export function metadataDeSucursal(empresa: Empresa): Metadata {
   const url = `${SITE_URL}/${empresa.id}`;
   const titulo = `${empresa.nombre} · ${empresa.giro}`;
   const descripcion = empresa.descripcionLarga;
-  const ogImage = `/og-${empresa.id}.jpg`;
 
   return {
     title: titulo,
@@ -21,20 +20,11 @@ export function metadataDeSucursal(empresa: Empresa): Metadata {
       siteName: "Casa Vázquez",
       title: titulo,
       description: descripcion,
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: empresa.nombre,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: titulo,
       description: descripcion,
-      images: [ogImage],
     },
   };
 }
@@ -55,6 +45,8 @@ export function schemaOrganizationDivision(empresa: Empresa) {
     },
     address: {
       "@type": "PostalAddress",
+      addressLocality: "Martínez de la Torre",
+      addressRegion: "Veracruz",
       addressCountry: "MX",
     },
     makesOffer: empresa.servicios.map((servicio) => ({

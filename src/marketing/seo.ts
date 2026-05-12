@@ -21,6 +21,9 @@ export const metadataPrincipal: Metadata = {
     "ferretería",
     "construcción",
     "impermeabilizantes",
+    "Martínez de la Torre",
+    "Veracruz",
+    "materiales de construcción",
   ],
   authors: [{ name: "Casa Vázquez" }],
   openGraph: {
@@ -30,22 +33,13 @@ export const metadataPrincipal: Metadata = {
     siteName: "Casa Vázquez",
     title: "Casa Vázquez · Pinturas, Maquinaria y Ferretería",
     description:
-      "Tres divisiones especializadas. Pinturas Prisa, Grupo Constructor Heyna y Disensa.",
-    images: [
-      {
-        url: "/og-default.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Casa Vázquez",
-      },
-    ],
+      "Tres divisiones especializadas en Martínez de la Torre, Veracruz. Pinturas Prisa, Grupo Constructor Heyna y Disensa.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Casa Vázquez · Pinturas, Maquinaria y Ferretería",
     description:
-      "Grupo industrial con tres divisiones especializadas en construcción.",
-    images: ["/og-default.jpg"],
+      "Grupo comercial con tres divisiones especializadas en construcción. Martínez de la Torre, Veracruz.",
   },
   robots: {
     index: true,
@@ -74,6 +68,8 @@ export const schemaLocalBusiness = {
   email: "contacto@mycasavazquez.com",
   address: {
     "@type": "PostalAddress",
+    addressLocality: "Martínez de la Torre",
+    addressRegion: "Veracruz",
     addressCountry: "MX",
   },
   sameAs: [],

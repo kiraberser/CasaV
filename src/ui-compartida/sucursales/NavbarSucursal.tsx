@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Empresa } from "@/empresas";
 
@@ -18,9 +18,18 @@ const enlacesPorDefecto = [
   { href: "#contacto", label: "Contacto" },
 ];
 
+const divisiones = [
+  { id: "pinturas-prisa", href: "/pinturas-prisa", label: "Pinturas Prisa", desc: "Pinturas e impermeabilizantes" },
+  { id: "grupo-heyna", href: "/grupo-heyna", label: "Grupo Heyna", desc: "Maquinaria pesada" },
+  { id: "disensa", href: "/disensa", label: "Disensa", desc: "Ferretería y materiales" },
+];
+
 export function NavbarSucursal({ empresa, enlaces = enlacesPorDefecto }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [divOpen, setDivOpen] = useState(false);
+  const [mobileDivOpen, setMobileDivOpen] = useState(false);
+  const dropdownRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -29,11 +38,23 @@ export function NavbarSucursal({ empresa, enlaces = enlacesPorDefecto }: Props) 
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDivOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   const marca = empresa.marca;
   const fontCuerpo = marca?.tipografia.cuerpo ?? "font-sans";
   const colorFondo = marca?.colores.fondo ?? empresa.identidad.fondoPrincipal;
   const colorTexto = marca?.colores.texto ?? empresa.identidad.textoSobreFondo;
   const colorAcento = marca?.colores.acento1 ?? empresa.identidad.acento;
+
+  const otrasDivisiones = divisiones.filter((d) => d.id !== empresa.id);
 
   return (
     <header
@@ -94,6 +115,51 @@ export function NavbarSucursal({ empresa, enlaces = enlacesPorDefecto }: Props) 
               </Link>
             </li>
           ))}
+
+          {/* Divisiones dropdown */}
+          <li className="relative" ref={dropdownRef}>
+            <button
+              onClick={() => setDivOpen(!divOpen)}
+              className="flex items-center gap-1 text-sm opacity-70 hover:opacity-100 transition-opacity font-medium"
+            >
+              Divisiones
+              <ChevronDown
+                size={16}
+                className={cn("transition-transform duration-200", divOpen && "rotate-180")}
+              />
+            </button>
+
+            {divOpen && (
+              <div
+                className="absolute top-full right-0 mt-3 w-64 rounded-xl shadow-xl overflow-hidden"
+                style={{
+                  background: colorFondo,
+                  border: `1px solid ${colorTexto}20`,
+                }}
+              >
+                {otrasDivisiones.map((d, i) => (
+                  <Link
+                    key={d.href}
+                    href={d.href}
+                    onClick={() => setDivOpen(false)}
+                    className="flex flex-col gap-0.5 px-5 py-4 transition-colors"
+                    style={{
+                      borderBottom: i < otrasDivisiones.length - 1 ? `1px solid ${colorTexto}15` : undefined,
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = `${colorTexto}10`)}
+                    onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                  >
+                    <span className="text-sm font-semibold" style={{ color: colorTexto }}>
+                      {d.label}
+                    </span>
+                    <span className="text-xs" style={{ color: `${colorTexto}99` }}>
+                      {d.desc}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </li>
         </ul>
 
         {/* Desktop CTA */}
@@ -138,6 +204,40 @@ export function NavbarSucursal({ empresa, enlaces = enlacesPorDefecto }: Props) 
                 </Link>
               </li>
             ))}
+
+            {/* Mobile divisiones toggle */}
+            <li>
+              <button
+                onClick={() => setMobileDivOpen(!mobileDivOpen)}
+                className="flex items-center justify-between w-full opacity-80 hover:opacity-100 py-2 font-medium"
+              >
+                Divisiones
+                <ChevronDown
+                  size={18}
+                  className={cn("transition-transform duration-200", mobileDivOpen && "rotate-180")}
+                />
+              </button>
+              {mobileDivOpen && (
+                <ul
+                  className="ml-4 mt-2 space-y-2 pl-4"
+                  style={{ borderLeft: `2px solid ${colorAcento}40` }}
+                >
+                  {otrasDivisiones.map((d) => (
+                    <li key={d.href}>
+                      <Link
+                        href={d.href}
+                        onClick={() => { setOpen(false); setMobileDivOpen(false); }}
+                        className="block py-2"
+                      >
+                        <span className="text-sm font-semibold">{d.label}</span>
+                        <span className="block text-xs opacity-60">{d.desc}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+
             <li>
               <Link
                 href="#contacto"

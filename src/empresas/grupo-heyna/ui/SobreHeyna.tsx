@@ -65,7 +65,7 @@ export function SobreHeyna() {
             <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-6 pt-8 mt-8 border-t border-heyna-orange/20">
               <Punto titulo="Revisión documentada" descripcion="Cada equipo con bitácora de mantenimiento al día." />
               <Punto titulo="Operadores certificados" descripcion="Capacitación STPS vigente, sin excepciones." />
-              <Punto titulo="Cobertura regional" descripcion="Veracruz, Puebla y Estado de México con base propia." />
+              <Punto titulo="Cobertura local" descripcion="Martínez de la Torre y zona norte de Veracruz." />
               <Punto titulo="Respuesta 24h" descripcion="Cotización formal en menos de un día hábil." />
             </ul>
           </div>
