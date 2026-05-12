@@ -1,4 +1,4 @@
-import { WordmarkHeyna } from "./WordmarkHeyna";
+import Image from "next/image";
 
 export function HeroHeyna() {
   return (
@@ -59,7 +59,7 @@ export function HeroHeyna() {
         <div className="absolute bottom-0 left-[90%] w-1.5 h-1.5 bg-white/20 rounded-full animate-dust-2" style={{ animationDelay: "5s" }} />
       </div>
 
-      {/* Main content */}
+      {/* Main content - two column layout */}
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12 w-full pt-32 pb-24 lg:pt-40 lg:pb-32">
         <div className="flex items-center gap-3 mb-12 lg:mb-16">
           <span className="h-px w-12 bg-white/60" aria-hidden />
@@ -68,10 +68,9 @@ export function HeroHeyna() {
           </span>
         </div>
 
-        <WordmarkHeyna className="mb-12 lg:mb-20 items-start" variante="claro" />
-
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-7">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left column - text content */}
+          <div>
             <h1 className="font-heyna-display font-bold text-4xl sm:text-5xl lg:text-7xl leading-[0.95] tracking-tight mb-8 uppercase text-white">
               Maquinaria lista.
               <br />
@@ -99,12 +98,25 @@ export function HeroHeyna() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 lg:border-l-2 lg:border-white/20 lg:pl-8 grid grid-cols-2 gap-6 lg:gap-8 self-end">
-            <Stat numero="20+" label="Obras servidas" />
-            <Stat numero="24h" label="Tiempo de respuesta" />
-            <Stat numero="100%" label="Operadores certificados" />
-            <Stat numero="8" label="Equipos en flota" />
+          {/* Right column - logo */}
+          <div className="flex justify-center lg:justify-end">
+            <Image
+              src="/logos/GrupoHeyna.jpeg"
+              alt="Grupo Constructor Heyna"
+              width={280}
+              height={280}
+              className="object-contain rounded-2xl shadow-2xl w-[200px] h-[200px] lg:w-[280px] lg:h-[280px]"
+              priority
+            />
           </div>
+        </div>
+
+        {/* Stats bar */}
+        <div className="mt-16 lg:mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t-2 border-white/20">
+          <Stat numero="20+" label="Obras servidas" />
+          <Stat numero="24h" label="Tiempo de respuesta" />
+          <Stat numero="100%" label="Operadores certificados" />
+          <Stat numero="8" label="Equipos en flota" />
         </div>
       </div>
 

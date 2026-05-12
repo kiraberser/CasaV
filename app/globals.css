@@ -134,3 +134,102 @@ body {
   0% { background-position: 0 0; }
   100% { background-position: 28.28px 0; }
 }
+
+/* ─── Prisa: Paint & Color Patterns ─── */
+
+.prisa-paint-splatter {
+  background-image:
+    radial-gradient(ellipse 80px 60px at 15% 20%, rgba(227, 6, 19, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60px 80px at 75% 30%, rgba(242, 92, 61, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 100px 50px at 45% 70%, rgba(243, 146, 0, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50px 70px at 85% 80%, rgba(255, 184, 28, 0.06) 0%, transparent 70%);
+}
+
+.prisa-brush-stroke {
+  background-image: repeating-linear-gradient(
+    -60deg,
+    transparent,
+    transparent 40px,
+    rgba(255, 184, 28, 0.04) 40px,
+    rgba(255, 184, 28, 0.04) 42px,
+    transparent 42px,
+    transparent 80px
+  );
+}
+
+.prisa-color-bar {
+  background: linear-gradient(
+    90deg,
+    #E30613 0%,
+    #E30613 25%,
+    #F25C3D 25%,
+    #F25C3D 50%,
+    #F39200 50%,
+    #F39200 75%,
+    #FFB81C 75%,
+    #FFB81C 100%
+  );
+}
+
+@keyframes paintDrip {
+  0% { transform: scaleY(0); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: scaleY(1); opacity: 0.3; }
+}
+
+@keyframes colorPulse {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.1); }
+}
+
+@keyframes brushSwipe {
+  0% { transform: translateX(-100%) rotate(-3deg); opacity: 0; }
+  100% { transform: translateX(0) rotate(0deg); opacity: 1; }
+}
+
+/* ─── Disensa: Construction & Hardware Patterns ─── */
+
+.disensa-brick-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 60px 30px;
+  background-position: 0 0, 30px 15px;
+}
+
+.disensa-block-grid {
+  background-image:
+    linear-gradient(rgba(255, 213, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 213, 0, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.disensa-measure-tape {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 213, 0, 0.15) 0px,
+    rgba(255, 213, 0, 0.15) 2px,
+    transparent 2px,
+    transparent 18px,
+    rgba(255, 213, 0, 0.08) 18px,
+    rgba(255, 213, 0, 0.08) 20px,
+    transparent 20px,
+    transparent 38px
+  );
+}
+
+@keyframes brickStack {
+  0% { transform: translateY(20px); opacity: 0; }
+  60% { transform: translateY(-3px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes toolSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes measureSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-40px); }
+}

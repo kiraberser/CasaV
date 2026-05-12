@@ -98,6 +98,16 @@ const config: Config = {
         "dust-2": "dustRise 12s linear 2s infinite",
         "dust-3": "dustRise 10s linear 4s infinite",
         "conveyor-slide": "conveyorSlide 30s linear infinite",
+        // Prisa paint animations
+        "paint-drip": "paintDrip 2s ease-out forwards",
+        "color-pulse": "colorPulse 4s ease-in-out infinite",
+        "color-pulse-slow": "colorPulse 6s ease-in-out 1s infinite",
+        "brush-swipe": "brushSwipe 1s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        // Disensa construction animations
+        "brick-stack": "brickStack 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "tool-spin": "toolSpin 15s linear infinite",
+        "tool-spin-reverse": "toolSpin 20s linear infinite reverse",
+        "measure-slide": "measureSlide 2s linear infinite",
       },
       keyframes: {
         fadeUp: {
@@ -139,6 +149,32 @@ const config: Config = {
         conveyorSlide: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
+        },
+        paintDrip: {
+          "0%": { transform: "scaleY(0)", opacity: "0" },
+          "20%": { opacity: "0.6" },
+          "100%": { transform: "scaleY(1)", opacity: "0.3" },
+        },
+        colorPulse: {
+          "0%, 100%": { opacity: "0.15", transform: "scale(1)" },
+          "50%": { opacity: "0.3", transform: "scale(1.1)" },
+        },
+        brushSwipe: {
+          "0%": { transform: "translateX(-100%) rotate(-3deg)", opacity: "0" },
+          "100%": { transform: "translateX(0) rotate(0deg)", opacity: "1" },
+        },
+        brickStack: {
+          "0%": { transform: "translateY(20px)", opacity: "0" },
+          "60%": { transform: "translateY(-3px)", opacity: "1" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        toolSpin: {
+          "0%": { transform: "rotate(0deg)" },
+          "100%": { transform: "rotate(360deg)" },
+        },
+        measureSlide: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-40px)" },
         },
       },
     },
