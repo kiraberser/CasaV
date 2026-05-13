@@ -73,7 +73,7 @@ export function Hero() {
           >
             <div className="relative w-full max-w-[420px] lg:max-w-[500px]">
               <Image
-                src="https://mycasavazquez.com/imagenes/Logo/Green-Simple-Budget-Pie-Chart-Graph-1-scaled.webp"
+                src="https://mycasavazquez.com/Logo/Green-Simple-Budget-Pie-Chart-Graph-1-scaled.webp"
                 alt="Tres divisiones de Grupo Casa Vázquez: Heyna, Prisa y Disensa"
                 width={1024}
                 height={768}
