@@ -60,7 +60,7 @@ export function Navbar() {
           aria-label="Grupo Casa Vázquez, ir al inicio"
         >
           <Image
-            src="https://mycasavazquez.com/Logo/WhatsApp-Image-2026-04-17-at-2.31.13-PM.webp"
+            src="/logos/WhatsApp-Image-2026-04-17-at-2.31.13-PM.webp"
             alt="GCV Logo"
             width={44}
             height={44}
