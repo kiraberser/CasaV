@@ -11,7 +11,7 @@ export const pinturasPrisa: Empresa = {
   telefonoFormatoLink: "+522321480361",
   whatsapp: "5212321480361",
   email: "cotizaciones@mycasavazquez.com",
-  logo: "/logos/PinturasPrisa.jpeg",
+  logo: "/logos/PinturasPrisa.webp",
   identidad: {
     fondoPrincipal: "#15366B",
     fondoSecundario: "#0E2451",

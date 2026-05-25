@@ -61,7 +61,7 @@ export function Navbar() {
         >
           <Image
             src="/logos/WhatsApp-Image-2026-04-17-at-2.31.13-PM.webp"
-            alt="GCV Logo"
+            alt="Logo de Grupo Casa Vázquez"
             width={44}
             height={44}
             className="h-11 w-11 object-contain rounded-md"

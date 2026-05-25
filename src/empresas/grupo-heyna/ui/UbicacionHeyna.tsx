@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function UbicacionHeyna() {
   return (
     <section
@@ -90,6 +92,27 @@ export function UbicacionHeyna() {
               </a>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Cross-links to other divisions */}
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-12 mt-16 pt-12 border-t border-white/10">
+        <p className="font-heyna-body text-xs tracking-[0.3em] uppercase text-heyna-gray mb-6">
+          Otras divisiones de Casa Vázquez
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <Link
+            href="/pinturas-prisa"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 text-white text-sm font-heyna-body rounded-lg hover:bg-heyna-orange transition-colors"
+          >
+            Pinturas Prisa — Pinturas e impermeabilizantes
+          </Link>
+          <Link
+            href="/disensa"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 text-white text-sm font-heyna-body rounded-lg hover:bg-heyna-orange transition-colors"
+          >
+            Disensa — Ferretería y materiales
+          </Link>
         </div>
       </div>
 

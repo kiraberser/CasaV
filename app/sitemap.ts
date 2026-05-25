@@ -3,11 +3,9 @@ import { SITE_URL } from "@/marketing/seo";
 import { divisiones } from "@/empresas";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const fecha = new Date();
-
   const sucursales: MetadataRoute.Sitemap = divisiones.map((d) => ({
     url: `${SITE_URL}/${d.id}`,
-    lastModified: fecha,
+    lastModified: new Date("2026-05-25"),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -15,20 +13,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
-      lastModified: fecha,
+      lastModified: new Date("2026-05-25"),
       changeFrequency: "weekly",
       priority: 1,
     },
     ...sucursales,
     {
       url: `${SITE_URL}/aviso-de-privacidad`,
-      lastModified: fecha,
+      lastModified: new Date("2026-05-25"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${SITE_URL}/terminos`,
-      lastModified: fecha,
+      lastModified: new Date("2026-05-25"),
       changeFrequency: "yearly",
       priority: 0.3,
     },

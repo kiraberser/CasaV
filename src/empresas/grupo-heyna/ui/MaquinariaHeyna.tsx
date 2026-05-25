@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 
 type Maquina = {
@@ -17,7 +17,7 @@ const maquinas: Maquina[] = [
     id: "retro-martillo",
     tipo: "Retroexcavadora B80C 4×4",
     modelo: "Martillo",
-    imagen: "/imagenes/heyna/RetroExcavadoraB80C4X4MARTILLO.jpeg",
+    imagen: "/imagenes/heyna/RetroExcavadoraB80C4X4MARTILLO.webp",
     categoria: "Excavación",
     specs: [
       { label: "Motor", valor: "80 HP" },
@@ -29,7 +29,7 @@ const maquinas: Maquina[] = [
     id: "retro-extension",
     tipo: "Retroexcavadora B80C 4×4",
     modelo: "Extensión",
-    imagen: "/imagenes/heyna/RetroExcavadoraB80C4X4EXTENSION.jpeg",
+    imagen: "/imagenes/heyna/RetroExcavadoraB80C4X4EXTENSION.webp",
     categoria: "Excavación",
     specs: [
       { label: "Motor", valor: "80 HP" },
@@ -41,7 +41,7 @@ const maquinas: Maquina[] = [
     id: "mini-cargador",
     tipo: "Mini-Cargador",
     modelo: "318-E",
-    imagen: "/imagenes/heyna/MiniCargador318-E.jpeg",
+    imagen: "/imagenes/heyna/MiniCargador318-E.webp",
     categoria: "Carga",
     specs: [
       { label: "Motor", valor: "65 HP" },
@@ -53,7 +53,7 @@ const maquinas: Maquina[] = [
     id: "generador",
     tipo: "Generador de Luz",
     modelo: "GEN",
-    imagen: "/imagenes/heyna/GeneradorDeLuxGEN.jpeg",
+    imagen: "/imagenes/heyna/GeneradorDeLuxGEN.webp",
     categoria: "Energía",
     specs: [
       { label: "Potencia", valor: "10 kVA" },
@@ -65,7 +65,7 @@ const maquinas: Maquina[] = [
     id: "bailarina",
     tipo: "Bailarina Compactadora",
     modelo: "BA700H",
-    imagen: "/imagenes/heyna/BailarinaCompactadoraBA700H.jpeg",
+    imagen: "/imagenes/heyna/BailarinaCompactadoraBA700H.webp",
     categoria: "Compactación",
     specs: [
       { label: "Motor", valor: "4 HP" },
@@ -77,7 +77,7 @@ const maquinas: Maquina[] = [
     id: "martillo-demoledor",
     tipo: "Martillo Demoledor",
     modelo: "D25980",
-    imagen: "/imagenes/heyna/MartilloDemoledorD25980.jpeg",
+    imagen: "/imagenes/heyna/MartilloDemoledorD25980.webp",
     categoria: "Demolición",
     specs: [
       { label: "Potencia", valor: "2,100 W" },
@@ -89,7 +89,7 @@ const maquinas: Maquina[] = [
     id: "resolvedora",
     tipo: "Resolvedora",
     modelo: "Ultra-10",
-    imagen: "/imagenes/heyna/ResolvedoraUltra-10.jpeg",
+    imagen: "/imagenes/heyna/ResolvedoraUltra-10.webp",
     categoria: "Corte",
     specs: [
       { label: "Potencia", valor: "2,400 W" },
@@ -101,7 +101,7 @@ const maquinas: Maquina[] = [
     id: "kit-andamios",
     tipo: "Kit de Andamios",
     modelo: "Industrial",
-    imagen: "/imagenes/heyna/KitDeAndamios.jpeg",
+    imagen: "/imagenes/heyna/KitDeAndamios.webp",
     categoria: "Estructura",
     specs: [
       { label: "Carga máx", valor: "450 kg" },
@@ -118,26 +118,28 @@ function ModalMaquina({
   maquina: Maquina;
   onClose: () => void;
 }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKey);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
     return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKey);
+      dialog.close();
     };
-  }, [onClose]);
+  }, []);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      onClick={onClose}
+    <dialog
+      ref={dialogRef}
+      className="fixed inset-0 z-50 m-auto max-w-3xl w-full bg-transparent p-4 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
       <div
-        className="relative max-w-3xl w-full bg-heyna-slate rounded-2xl overflow-hidden shadow-2xl"
+        className="relative w-full bg-heyna-slate rounded-2xl overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -202,7 +204,7 @@ function ModalMaquina({
           </a>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
 

@@ -3,29 +3,31 @@
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 
-const LOREM =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
-
 const preguntas = [
   {
     pregunta: "¿Cuánto tarda una cotización formal?",
-    respuesta: LOREM,
+    respuesta:
+      "Respondemos cotizaciones en un máximo de 24 horas hábiles. Solo necesitamos los datos de tu proyecto: tipo de obra, cantidades estimadas y ubicación de entrega. Para pedidos de materiales estándar la respuesta suele ser el mismo día.",
   },
   {
     pregunta: "¿La maquinaria incluye operador y mantenimiento?",
-    respuesta: LOREM,
+    respuesta:
+      "Sí. Toda la maquinaria de Grupo Constructor Heyna se renta con operador certificado ante la STPS y el mantenimiento preventivo está incluido en la tarifa. No hay costos ocultos por servicio ni combustible dentro del horario contratado.",
   },
   {
     pregunta: "¿Qué métodos de pago aceptan?",
-    respuesta: LOREM,
+    respuesta:
+      "Aceptamos transferencia bancaria, depósito en efectivo, tarjeta de débito y crédito, y cheque empresarial (sujeto a verificación). Para clientes recurrentes manejamos líneas de crédito con plazos de 15 a 30 días. Emitimos factura CFDI al momento.",
   },
   {
     pregunta: "¿Cubren toda la región o solo cierta zona?",
-    respuesta: LOREM,
+    respuesta:
+      "Nuestra cobertura principal es Martínez de la Torre y municipios aledaños: Tlapacoyan, Misantla, San Rafael, Nautla y Papantla. Para proyectos de mayor volumen podemos coordinar entregas en toda la zona norte de Veracruz. Consulta disponibilidad con tu asesor.",
   },
   {
     pregunta: "¿Emiten facturación electrónica al momento?",
-    respuesta: LOREM,
+    respuesta:
+      "Sí. Generamos CFDI 4.0 al momento de la compra o dentro de las 24 horas siguientes. Solo necesitamos tu Constancia de Situación Fiscal vigente. También emitimos complementos de pago para operaciones en parcialidades.",
   },
 ];
 
