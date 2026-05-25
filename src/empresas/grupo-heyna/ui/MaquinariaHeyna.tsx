@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useCallback, useEffect } from "react";
 import Image from "next/image";
 
 type Maquina = {
@@ -90,7 +93,7 @@ const maquinas: Maquina[] = [
     categoria: "Corte",
     specs: [
       { label: "Potencia", valor: "2,400 W" },
-      { label: "Disco", valor: "10\"" },
+      { label: "Disco", valor: '10"' },
       { label: "Peso", valor: "5.5 kg" },
     ],
   },
@@ -108,19 +111,122 @@ const maquinas: Maquina[] = [
   },
 ];
 
+function ModalMaquina({
+  maquina,
+  onClose,
+}: {
+  maquina: Maquina;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
+      <div
+        className="relative max-w-3xl w-full bg-heyna-slate rounded-2xl overflow-hidden shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-heyna-orange transition-colors text-xl"
+          aria-label="Cerrar"
+        >
+          ✕
+        </button>
+
+        <div className="relative aspect-[16/10] bg-gray-900">
+          <Image
+            src={maquina.imagen}
+            alt={`${maquina.tipo} ${maquina.modelo}`}
+            fill
+            className="object-contain"
+            sizes="(max-width: 768px) 100vw, 768px"
+            priority
+          />
+        </div>
+
+        <div className="p-6 lg:p-8">
+          <div className="flex items-start justify-between gap-4 mb-5">
+            <div>
+              <span className="inline-block px-3 py-1 bg-heyna-orange text-white text-[10px] font-heyna-body font-bold uppercase tracking-wider rounded-full mb-3">
+                {maquina.categoria}
+              </span>
+              <p className="font-heyna-body text-xs tracking-[0.2em] uppercase text-heyna-gray">
+                {maquina.tipo}
+              </p>
+              <h3 className="font-heyna-display font-bold text-3xl uppercase tracking-tight text-white mt-1">
+                {maquina.modelo}
+              </h3>
+            </div>
+            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/20 rounded-full shrink-0">
+              <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+              <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
+                Disponible
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-4 pt-5 border-t border-white/10">
+            {maquina.specs.map((spec) => (
+              <div key={spec.label}>
+                <p className="text-[10px] font-heyna-body uppercase tracking-wider text-heyna-gray">
+                  {spec.label}
+                </p>
+                <p className="text-lg font-heyna-display font-bold text-white mt-1">
+                  {spec.valor}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <a
+            href="#contacto"
+            className="flex items-center justify-center gap-2 w-full mt-6 py-3.5 bg-heyna-orange text-white text-sm font-heyna-display font-bold uppercase tracking-widest rounded-lg hover:bg-heyna-orange-dark transition-colors"
+          >
+            Cotizar este equipo
+            <span aria-hidden>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function MaquinariaHeyna() {
+  const [selected, setSelected] = useState<Maquina | null>(null);
+
+  const closeModal = useCallback(() => setSelected(null), []);
+
   return (
     <section
       id="maquinaria"
       className="relative bg-heyna-gray-light py-24 lg:py-32 overflow-hidden"
     >
-      {/* Tire track pattern background */}
-      <div className="absolute inset-0 heyna-tire-track pointer-events-none" aria-hidden />
+      <div
+        className="absolute inset-0 heyna-tire-track pointer-events-none"
+        aria-hidden
+      />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Header */}
         <div className="flex items-center gap-3 mb-6">
-          <span className="h-1 w-12 bg-heyna-orange rounded-full" aria-hidden />
+          <span
+            className="h-1 w-12 bg-heyna-orange rounded-full"
+            aria-hidden
+          />
           <span className="font-heyna-body text-[10px] tracking-[0.4em] uppercase text-heyna-orange font-semibold">
             Capítulo 01 · Flota disponible
           </span>
@@ -139,14 +245,16 @@ export function MaquinariaHeyna() {
           </p>
         </div>
 
-        {/* Machine cards grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {maquinas.map((m) => (
-            <TarjetaMaquina key={m.id} maquina={m} />
+            <TarjetaMaquina
+              key={m.id}
+              maquina={m}
+              onClick={() => setSelected(m)}
+            />
           ))}
         </div>
 
-        {/* CTA */}
         <div className="mt-14 flex items-center gap-6 flex-wrap">
           <a
             href="#contacto"
@@ -161,27 +269,39 @@ export function MaquinariaHeyna() {
         </div>
       </div>
 
-      {/* Conveyor belt decoration bottom */}
       <div className="absolute bottom-0 left-0 right-0 h-2" aria-hidden>
         <div
           className="h-full"
           style={{
-            background: "repeating-linear-gradient(90deg, #FF3D00 0px, #FF3D00 20px, #D63400 20px, #D63400 40px)",
+            background:
+              "repeating-linear-gradient(90deg, #FF3D00 0px, #FF3D00 20px, #D63400 20px, #D63400 40px)",
           }}
         />
       </div>
+
+      {selected && <ModalMaquina maquina={selected} onClose={closeModal} />}
     </section>
   );
 }
 
-function TarjetaMaquina({ maquina }: { maquina: Maquina }) {
+function TarjetaMaquina({
+  maquina,
+  onClick,
+}: {
+  maquina: Maquina;
+  onClick: () => void;
+}) {
   return (
-    <article className="group relative bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 hover:-translate-y-1">
-      {/* Orange top accent bar */}
-      <div className="h-1 bg-gradient-to-r from-heyna-orange to-heyna-orange-light" aria-hidden />
+    <article
+      onClick={onClick}
+      className="group relative bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 hover:-translate-y-1 cursor-pointer"
+    >
+      <div
+        className="h-1 bg-gradient-to-r from-heyna-orange to-heyna-orange-light"
+        aria-hidden
+      />
 
-      {/* Image */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
+      <div className="relative aspect-square overflow-hidden bg-gray-100">
         <Image
           src={maquina.imagen}
           alt={`${maquina.tipo} ${maquina.modelo}`}
@@ -191,30 +311,32 @@ function TarjetaMaquina({ maquina }: { maquina: Maquina }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
 
-        {/* Category badge */}
         <div className="absolute top-3 left-3 px-3 py-1 bg-heyna-orange text-white text-[10px] font-heyna-body font-bold uppercase tracking-wider rounded-full shadow-sm">
           {maquina.categoria}
         </div>
 
-        {/* Status badge */}
         <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 bg-white/90 backdrop-blur-sm rounded-full shadow-sm">
           <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
           <span className="text-[9px] font-heyna-body font-bold text-heyna-slate uppercase tracking-wider">
             Disponible
           </span>
         </div>
+
+        <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/30 transition-colors">
+          <span className="opacity-0 group-hover:opacity-100 transition-opacity text-white bg-heyna-orange px-4 py-2 rounded-full text-xs font-heyna-display font-bold uppercase tracking-wider shadow-lg">
+            Ver detalle
+          </span>
+        </div>
       </div>
 
-      {/* Content */}
       <div className="p-5">
         <p className="font-heyna-body text-[10px] tracking-[0.2em] uppercase text-heyna-gray mb-1">
           {maquina.tipo}
         </p>
-        <h3 className="font-heyna-display font-bold text-xl uppercase tracking-tight leading-none text-heyna-slate mb-4">
+        <h3 className="font-heyna-display font-bold text-2xl uppercase tracking-tight leading-tight text-heyna-slate mb-4">
           {maquina.modelo}
         </h3>
 
-        {/* Specs */}
         <div className="grid grid-cols-3 gap-2 mb-5 pt-4 border-t border-gray-100">
           {maquina.specs.map((spec) => (
             <div key={spec.label}>
@@ -228,14 +350,12 @@ function TarjetaMaquina({ maquina }: { maquina: Maquina }) {
           ))}
         </div>
 
-        {/* CTA */}
-        <a
-          href="#contacto"
-          className="flex items-center justify-center gap-2 w-full py-2.5 bg-heyna-slate text-white text-xs font-heyna-display font-bold uppercase tracking-widest rounded-lg hover:bg-heyna-orange transition-colors"
-        >
+        <span className="flex items-center justify-center gap-2 w-full py-3 bg-heyna-slate text-white text-xs font-heyna-display font-bold uppercase tracking-widest rounded-lg group-hover:bg-heyna-orange transition-colors">
           Cotizar
-          <span aria-hidden className="text-sm">→</span>
-        </a>
+          <span aria-hidden className="text-sm">
+            →
+          </span>
+        </span>
       </div>
     </article>
   );

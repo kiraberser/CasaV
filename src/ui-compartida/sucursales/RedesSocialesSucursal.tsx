@@ -68,7 +68,7 @@ export function RedesSocialesSucursal({
           {posts.map((post) => (
             <div
               key={post.url}
-              className="rounded-2xl overflow-hidden bg-white/5 border border-white/10"
+              className="rounded-2xl overflow-hidden bg-white/5 border border-white/10 h-[600px]"
             >
               {post.tipo === "instagram" ? (
                 <InstagramEmbed
