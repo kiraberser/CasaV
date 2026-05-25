@@ -101,7 +101,7 @@ export function HeroHeyna() {
           {/* Right column - logo */}
           <div className="flex justify-center lg:justify-end">
             <Image
-              src="/logos/GrupoHeyna.jpeg"
+              src="/logos/GrupoHeyna.webp"
               alt="Grupo Constructor Heyna"
               width={280}
               height={280}
