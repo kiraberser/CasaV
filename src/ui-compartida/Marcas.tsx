@@ -5,22 +5,22 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const marcas = [
-  { id: "suacero",     nombre: "Suacero",       imagen: "/marcas/Suacero.png" },
-  { id: "truper",      nombre: "Truper",        imagen: "/marcas/Truper.png" },
-  { id: "cipsa",       nombre: "Cipsa",         imagen: "/marcas/Cipsa.png" },
-  { id: "adhecym",     nombre: "Adhecym",       imagen: "/marcas/Adhecym.png" },
-  { id: "aksi",        nombre: "Aksi",          imagen: "/marcas/Aksi.png" },
-  { id: "curacreto",   nombre: "Curacreto",     imagen: "/marcas/Curacreto.png" },
-  { id: "mpower",      nombre: "MPower",        imagen: "/marcas/Mpower.png" },
-  { id: "calidra",     nombre: "Calidra",       imagen: "/marcas/Calidra.png" },
-  { id: "saint-gobain",nombre: "Saint-Gobain",  imagen: "/marcas/SaintGobain.png" },
-  { id: "panel-rey",   nombre: "Panel Rey",     imagen: "/marcas/PanelRey.png" },
-  { id: "holcim",      nombre: "Holcim",        imagen: "/marcas/Holcim.png" },
-  { id: "pasa",        nombre: "PASA",          imagen: "/marcas/PASA.png" },
-  { id: "eureka",      nombre: "Eureka",        imagen: "/marcas/Eureka.png" },
-  { id: "ptm",         nombre: "PTM",           imagen: "/marcas/PTM.png" },
-  { id: "indar",       nombre: "Indar",         imagen: "/marcas/Indar.png" },
-  { id: "quaker-state",nombre: "Quaker State",  imagen: "/marcas/QuakerState.png" },
+  { id: "suacero",     nombre: "Suacero",       imagen: "/marcas/Suacero.webp" },
+  { id: "truper",      nombre: "Truper",        imagen: "/marcas/Truper.webp" },
+  { id: "cipsa",       nombre: "Cipsa",         imagen: "/marcas/Cipsa.webp" },
+  { id: "adhecym",     nombre: "Adhecym",       imagen: "/marcas/Adhecym.webp" },
+  { id: "aksi",        nombre: "Aksi",          imagen: "/marcas/Aksi.webp" },
+  { id: "curacreto",   nombre: "Curacreto",     imagen: "/marcas/Curacreto.webp" },
+  { id: "mpower",      nombre: "MPower",        imagen: "/marcas/Mpower.webp" },
+  { id: "calidra",     nombre: "Calidra",       imagen: "/marcas/Calidra.webp" },
+  { id: "saint-gobain",nombre: "Saint-Gobain",  imagen: "/marcas/SaintGobain.webp" },
+  { id: "panel-rey",   nombre: "Panel Rey",     imagen: "/marcas/PanelRey.webp" },
+  { id: "holcim",      nombre: "Holcim",        imagen: "/marcas/Holcim.webp" },
+  { id: "pasa",        nombre: "PASA",          imagen: "/marcas/PASA.webp" },
+  { id: "eureka",      nombre: "Eureka",        imagen: "/marcas/Eureka.webp" },
+  { id: "ptm",         nombre: "PTM",           imagen: "/marcas/PTM.webp" },
+  { id: "indar",       nombre: "Indar",         imagen: "/marcas/Indar.webp" },
+  { id: "quaker-state",nombre: "Quaker State",  imagen: "/marcas/QuakerState.webp" },
 ];
 
 type Marca = typeof marcas[0];

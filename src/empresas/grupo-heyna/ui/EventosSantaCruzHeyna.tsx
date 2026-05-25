@@ -19,7 +19,7 @@ export function EventosSantaCruzHeyna() {
           {/* Left column - Image */}
           <div className="flex justify-center lg:justify-start">
             <Image
-              src="/gallery/EventoSantaCruz.png"
+              src="/gallery/EventoSantaCruz.webp"
               alt="Celebración de la Santa Cruz - Grupo Heyna"
               width={500}
               height={400}
