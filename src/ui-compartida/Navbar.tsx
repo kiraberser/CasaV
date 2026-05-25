@@ -85,11 +85,16 @@ export function Navbar() {
             </li>
           ))}
 
-          {/* Divisiones dropdown */}
+          {/* Divisiones dropdown — highlighted */}
           <li className="relative" ref={dropdownRef}>
             <button
               onClick={() => setDivOpen(!divOpen)}
-              className="flex items-center gap-1 text-sm text-gcv-graphite hover:text-gcv-green transition-colors font-medium"
+              className={cn(
+                "flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-full transition-all",
+                divOpen
+                  ? "bg-gcv-green text-white"
+                  : "bg-gcv-green/10 text-gcv-green hover:bg-gcv-green hover:text-white"
+              )}
             >
               Divisiones
               <ChevronDown
@@ -105,7 +110,7 @@ export function Navbar() {
                     key={d.href}
                     href={d.href}
                     onClick={() => setDivOpen(false)}
-                    className="flex flex-col gap-0.5 px-5 py-4 hover:bg-gcv-stone/50 transition-colors border-b border-gcv-line last:border-b-0"
+                    className="flex flex-col gap-0.5 px-5 py-4 hover:bg-gcv-green/5 transition-colors border-b border-gcv-line last:border-b-0"
                   >
                     <span className="text-sm font-semibold text-gcv-charcoal">
                       {d.label}
@@ -158,7 +163,7 @@ export function Navbar() {
             <li>
               <button
                 onClick={() => setMobileDivOpen(!mobileDivOpen)}
-                className="flex items-center justify-between w-full text-gcv-graphite hover:text-gcv-green py-2 font-medium"
+                className="flex items-center justify-between w-full bg-gcv-green/10 text-gcv-green hover:bg-gcv-green hover:text-white py-3 px-4 rounded-xl font-bold transition-all"
               >
                 Divisiones
                 <ChevronDown
