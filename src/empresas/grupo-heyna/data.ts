@@ -11,7 +11,7 @@ export const grupoHeyna: Empresa = {
   telefonoFormatoLink: "+522321042956",
   whatsapp: "5212321042956",
   email: "gch@mycasavazquez.com",
-  logo: "/logos/GrupoHeyna.jpeg",
+  logo: "/logos/GrupoHeyna.webp",
   identidad: {
     fondoPrincipal: "#FF3D00",
     fondoSecundario: "#0F172A",

@@ -15,10 +15,9 @@ import { RedesSocialesSucursal } from "@/ui/sucursales/RedesSocialesSucursal";
 import type { PostRed } from "@/ui/sucursales/RedesSocialesSucursal";
 
 const postsHeyna: PostRed[] = [
-  // Reemplaza estas URLs con posts reales de Grupo Heyna
-  { url: "https://www.instagram.com/p/EXAMPLE_1/", tipo: "instagram" },
-  { url: "https://www.instagram.com/p/EXAMPLE_2/", tipo: "instagram" },
-  { url: "https://www.instagram.com/p/EXAMPLE_3/", tipo: "instagram" },
+  { url: "https://www.instagram.com/p/DXwyt9EHBuJ/", tipo: "instagram" },
+  { url: "https://www.instagram.com/p/DYZ0AEoIAdd/", tipo: "instagram" },
+  { url: "https://www.instagram.com/p/DXvCt63FsG_/", tipo: "instagram" },
 ];
 
 export const metadata: Metadata = metadataDeSucursal(grupoHeyna);

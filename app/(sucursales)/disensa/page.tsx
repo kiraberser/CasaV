@@ -14,10 +14,9 @@ import { RedesSocialesSucursal } from "@/ui/sucursales/RedesSocialesSucursal";
 import type { PostRed } from "@/ui/sucursales/RedesSocialesSucursal";
 
 const postsDisensa: PostRed[] = [
-  // Reemplaza estas URLs con posts reales de Disensa
-  { url: "https://www.instagram.com/p/EXAMPLE_1/", tipo: "instagram" },
-  { url: "https://www.instagram.com/p/EXAMPLE_2/", tipo: "instagram" },
-  { url: "https://www.instagram.com/p/EXAMPLE_3/", tipo: "instagram" },
+  { url: "https://www.instagram.com/p/DYXYDJ6gZLO/", tipo: "instagram" },
+  { url: "https://www.instagram.com/p/DYUlfTAgXbV/", tipo: "instagram" },
+  { url: "https://www.instagram.com/p/DYBA3LillfB/", tipo: "instagram" },
 ];
 
 export const metadata: Metadata = metadataDeSucursal(disensa);
