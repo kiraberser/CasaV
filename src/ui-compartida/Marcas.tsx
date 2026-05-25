@@ -1,45 +1,29 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const IMG_URL =
-  "https://whitesmoke-caterpillar-904490.hostingersite.com/imagenes/Marcas/Marcas.jpeg";
-const IMG_W = 1358;
-const IMG_H = 679;
-const CARD_W = 240;
-const CARD_H = 140;
-
-// cx/cy = center del logo en la imagen original (px); zoom = ancho visible (px)
 const marcas = [
-  { id: "suacero",     nombre: "Suacero",       cx: 184,  cy: 181, zoom: 320 },
-  { id: "truper",      nombre: "Truper",         cx: 558,  cy: 124, zoom: 280 },
-  { id: "cipsa",       nombre: "Cipsa",          cx: 530,  cy: 243, zoom: 200 },
-  { id: "adhecym",     nombre: "Adhecym",        cx: 852,  cy: 153, zoom: 300 },
-  { id: "aksi",        nombre: "Aksi",         cx: 852,  cy: 266, zoom: 250 },
-  { id: "curacreto",   nombre: "Curacreto",      cx: 1198, cy: 187, zoom: 300 },
-  { id: "mpower",      nombre: "MPower",         cx: 188,  cy: 334, zoom: 280 },
-  { id: "calidra",     nombre: "Calidra",         cx: 530,  cy: 356, zoom: 280 },
-  { id: "saint-gobain",nombre: "Saint-Gobain",   cx: 864,  cy: 419, zoom: 330 },
-  { id: "panel-rey",   nombre: "Panel Rey",      cx: 1215, cy: 351, zoom: 300 },
-  { id: "holcim",      nombre: "Holcim",         cx: 180,  cy: 453, zoom: 280 },
-  { id: "pasa",        nombre: "PASA",           cx: 525,  cy: 503, zoom: 250 },
-  { id: "eureka",      nombre: "Eureka",       cx: 1215, cy: 464, zoom: 280 },
-  { id: "ptm",         nombre: "PTM",            cx: 180,  cy: 526, zoom: 250 },
+  { id: "suacero",     nombre: "Suacero",       imagen: "/marcas/Suacero.png" },
+  { id: "truper",      nombre: "Truper",        imagen: "/marcas/Truper.png" },
+  { id: "cipsa",       nombre: "Cipsa",         imagen: "/marcas/Cipsa.png" },
+  { id: "adhecym",     nombre: "Adhecym",       imagen: "/marcas/Adhecym.png" },
+  { id: "aksi",        nombre: "Aksi",          imagen: "/marcas/Aksi.png" },
+  { id: "curacreto",   nombre: "Curacreto",     imagen: "/marcas/Curacreto.png" },
+  { id: "mpower",      nombre: "MPower",        imagen: "/marcas/Mpower.png" },
+  { id: "calidra",     nombre: "Calidra",       imagen: "/marcas/Calidra.png" },
+  { id: "saint-gobain",nombre: "Saint-Gobain",  imagen: "/marcas/SaintGobain.png" },
+  { id: "panel-rey",   nombre: "Panel Rey",     imagen: "/marcas/PanelRey.png" },
+  { id: "holcim",      nombre: "Holcim",        imagen: "/marcas/Holcim.png" },
+  { id: "pasa",        nombre: "PASA",          imagen: "/marcas/PASA.png" },
+  { id: "eureka",      nombre: "Eureka",        imagen: "/marcas/Eureka.png" },
+  { id: "ptm",         nombre: "PTM",           imagen: "/marcas/PTM.png" },
+  { id: "indar",       nombre: "Indar",         imagen: "/marcas/Indar.png" },
+  { id: "quaker-state",nombre: "Quaker State",  imagen: "/marcas/QuakerState.png" },
 ];
 
 type Marca = typeof marcas[0];
-
-function logoStyle(m: Marca) {
-  const scale = CARD_W / m.zoom;
-  return {
-    backgroundImage: `url(${IMG_URL})`,
-    backgroundSize: `${Math.round(IMG_W * scale)}px ${Math.round(IMG_H * scale)}px`,
-    backgroundPosition: `${Math.round(CARD_W / 2 - m.cx * scale)}px ${Math.round(CARD_H / 2 - m.cy * scale)}px`,
-    backgroundRepeat: "no-repeat" as const,
-    backgroundColor: "#fff",
-  };
-}
 
 const VISIBLE_DESKTOP = 4;
 const INTERVAL_MS = 4000;
@@ -111,24 +95,27 @@ export function Marcas() {
         </div>
 
         {/* Desktop: 4 cards */}
-        <div className="hidden lg:grid grid-cols-4 gap-5">
+        <div className="hidden lg:grid grid-cols-4 gap-6">
           {visibleIndices.map((idx, pos) => {
             const m = marcas[idx];
             return (
               <div
                 key={`${m.id}-${pos}`}
-                className="group rounded-2xl border border-gcv-green/20 overflow-hidden shadow-sm hover:border-gcv-green hover:shadow-md transition-all duration-300"
+                className="group rounded-2xl border border-gcv-green/15 overflow-hidden shadow-sm hover:border-gcv-green hover:shadow-lg transition-all duration-300 bg-white flex flex-col"
               >
-                {/* Logo sprite */}
-                <div
-                  className="w-full transition-transform duration-300 group-hover:scale-105"
-                  style={{ height: CARD_H, ...logoStyle(m) }}
-                  role="img"
-                  aria-label={m.nombre}
-                />
+                {/* Logo container with white background */}
+                <div className="flex-1 bg-white p-6 flex items-center justify-center overflow-hidden group-hover:bg-gcv-green/5 transition-colors duration-300">
+                  <Image
+                    src={m.imagen}
+                    alt={m.nombre}
+                    width={160}
+                    height={100}
+                    className="object-contain transition-transform duration-300 group-hover:scale-110 h-[100px] w-auto"
+                  />
+                </div>
                 {/* Label */}
                 <div className="bg-white px-4 py-3 border-t border-gcv-green/10">
-                  <p className="font-display font-bold text-xs tracking-wide uppercase text-gcv-charcoal group-hover:text-gcv-green transition-colors">
+                  <p className="font-display font-bold text-xs tracking-wide uppercase text-gcv-charcoal group-hover:text-gcv-green transition-colors text-center">
                     {m.nombre}
                   </p>
                 </div>
@@ -139,12 +126,16 @@ export function Marcas() {
 
         {/* Mobile: 1 card */}
         <div className="lg:hidden flex justify-center">
-          <div className="rounded-2xl border border-gcv-green/20 overflow-hidden shadow-sm w-full max-w-xs">
-            <div
-              style={{ height: CARD_H + 20, ...logoStyle(marcas[current]) }}
-              role="img"
-              aria-label={marcas[current].nombre}
-            />
+          <div className="rounded-2xl border border-gcv-green/15 overflow-hidden shadow-sm w-full max-w-xs bg-white flex flex-col">
+            <div className="bg-white p-8 flex items-center justify-center min-h-[180px]">
+              <Image
+                src={marcas[current].imagen}
+                alt={marcas[current].nombre}
+                width={160}
+                height={100}
+                className="object-contain h-[100px] w-auto"
+              />
+            </div>
             <div className="bg-white px-4 py-3 border-t border-gcv-green/10 text-center">
               <p className="font-display font-bold text-xs tracking-wide uppercase text-gcv-charcoal">
                 {marcas[current].nombre}

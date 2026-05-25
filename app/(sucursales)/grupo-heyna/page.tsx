@@ -9,6 +9,7 @@ import { HeroHeyna } from "@/empresas/grupo-heyna/ui/HeroHeyna";
 import { MaquinariaHeyna } from "@/empresas/grupo-heyna/ui/MaquinariaHeyna";
 import { ServiciosHeyna } from "@/empresas/grupo-heyna/ui/ServiciosHeyna";
 import { SobreHeyna } from "@/empresas/grupo-heyna/ui/SobreHeyna";
+import { EventosSantaCruzHeyna } from "@/empresas/grupo-heyna/ui/EventosSantaCruzHeyna";
 import { UbicacionHeyna } from "@/empresas/grupo-heyna/ui/UbicacionHeyna";
 import { RedesSocialesSucursal } from "@/ui/sucursales/RedesSocialesSucursal";
 import type { PostRed } from "@/ui/sucursales/RedesSocialesSucursal";
@@ -37,6 +38,7 @@ export default function PaginaGrupoHeyna() {
         <MaquinariaHeyna />
         <ServiciosHeyna />
         <SobreHeyna />
+        <EventosSantaCruzHeyna />
         <ContactoSucursal empresa={grupoHeyna} />
         <RedesSocialesSucursal
           empresa={grupoHeyna}
