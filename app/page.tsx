@@ -3,6 +3,7 @@ import { Hero } from "@/ui/Hero";
 import { SobreNosotros } from "@/ui/SobreNosotros";
 import { Marcas } from "@/ui/Marcas";
 import { Divisiones } from "@/ui/Divisiones";
+import { Gallery } from "@/ui/Gallery";
 import { Proceso } from "@/ui/Proceso";
 import { Testimonios } from "@/ui/Testimonios";
 import { FAQ } from "@/ui/FAQ";
@@ -20,6 +21,7 @@ export default function Home() {
         <SobreNosotros />
         <Marcas />
         <Divisiones />
+        <Gallery />
         <Proceso />
         <Testimonios />
         <FAQ />
