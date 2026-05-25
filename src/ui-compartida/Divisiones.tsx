@@ -99,12 +99,11 @@ function TarjetaDivision({
             <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-white/10 backdrop-blur-sm">
               <Image
                 src={division.logo}
-                alt=""
+                alt={`Logo ${division.nombre}`}
                 width={48}
                 height={48}
                 className="object-contain w-full h-full p-1"
                 unoptimized
-                aria-hidden
               />
             </div>
             <div>

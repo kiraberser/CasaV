@@ -11,7 +11,7 @@ export const disensa: Empresa = {
   telefonoFormatoLink: "+522321440137",
   whatsapp: "5212321440137",
   email: "cotizaciones@mycasavazquez.com",
-  logo: "/logos/disensa.jpeg",
+  logo: "/logos/disensa.webp",
   identidad: {
     fondoPrincipal: "#E63946",
     fondoSecundario: "#C2293A",

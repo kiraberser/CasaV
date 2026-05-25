@@ -9,7 +9,7 @@ import {
   Barlow_Condensed,
 } from "next/font/google";
 import "./globals.css";
-import { metadataPrincipal, schemaLocalBusiness } from "@/marketing/seo";
+import { metadataPrincipal, schemaLocalBusiness, schemaFAQ } from "@/marketing/seo";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -86,10 +86,17 @@ export default function RootLayout({
   return (
     <html lang="es-MX" className={fontVariables}>
       <head>
+        <link rel="manifest" href="/manifest.json" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(schemaLocalBusiness),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schemaFAQ),
           }}
         />
       </head>

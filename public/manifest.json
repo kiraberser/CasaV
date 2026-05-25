@@ -1,0 +1,16 @@
+{
+  "name": "Casa Vázquez — Pinturas, Maquinaria y Ferretería",
+  "short_name": "Casa Vázquez",
+  "description": "Grupo comercial Casa Vázquez: Pinturas Prisa, Grupo Constructor Heyna y Disensa. Martínez de la Torre, Veracruz.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F0F0EE",
+  "theme_color": "#1B7A3D",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

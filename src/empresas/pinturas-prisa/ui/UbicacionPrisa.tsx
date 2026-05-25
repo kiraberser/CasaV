@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function UbicacionPrisa() {
   return (
     <section
@@ -90,6 +92,27 @@ export function UbicacionPrisa() {
               </a>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Cross-links to other divisions */}
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-12 mt-16 pt-12 border-t border-prisa-white/10">
+        <p className="font-prisa-body text-xs tracking-[0.3em] uppercase text-prisa-white/60 mb-6">
+          Otras divisiones de Casa Vázquez
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <Link
+            href="/grupo-heyna"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-prisa-white/10 text-prisa-white text-sm font-prisa-body rounded-lg hover:bg-prisa-yellow hover:text-prisa-navy transition-colors"
+          >
+            Grupo Heyna — Renta de maquinaria
+          </Link>
+          <Link
+            href="/disensa"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-prisa-white/10 text-prisa-white text-sm font-prisa-body rounded-lg hover:bg-prisa-yellow hover:text-prisa-navy transition-colors"
+          >
+            Disensa — Ferretería y materiales
+          </Link>
         </div>
       </div>
 
